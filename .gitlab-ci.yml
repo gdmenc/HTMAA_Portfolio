@@ -1,0 +1,6 @@
+job:
+  script:
+    - mkdir -p /var/www/classes/863.25/people/GuillermoMendozaContreras
+    - export GIT_WORK_TREE=/var/www/classes/863.25/people/GuillermoMendozaContreras/
+    - git checkout -f main
+    - git pull
