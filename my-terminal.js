@@ -1,6 +1,3 @@
-// ========================
-// ASCII Banner
-// ========================
 const asciiBanner = [
 " ██░ ██  ▒█████   █     █░   ▄▄▄█████▓ ▒█████      ███▄ ▄███▓ ▄▄▄       ██ ▄█▀▓█████ ",
 "▓██░ ██▒▒██▒  ██▒▓█░ █ ░█░   ▓  ██▒ ▓▒▒██▒  ██▒   ▓██▒▀█▀ ██▒▒████▄     ██▄█▒ ▓█   ▀ ",
@@ -34,8 +31,6 @@ const asciiBanner = [
 "                     ░ ░                                                              "
 ];
 
-
-// Current directory state
 let currentDirectory = '~/home/HTMAA';
 const textFiles = [
     'about','week1','week2','week3','week4','week5','week6',
@@ -43,13 +38,11 @@ const textFiles = [
 ];
 const contentPath = 'content/';
 
-// Paging config
-const PAGE_SIZE = 3; // load this many sections at once initially
+const PAGE_SIZE = 3;
 let currentPagedFile = null;
 let currentPageIndex = 0;
 let pagedSections = [];
 
-// Split into sections
 function splitIntoSections(html) {
     const rawSections = html.split(/<!--\s*layout:\s*(.+?)\s*-->/);
     const results = [];
@@ -62,7 +55,6 @@ function splitIntoSections(html) {
     return results;
 }
 
-// Render section
 function renderSection(layout, content, termInstance) {
     const temp = document.createElement('div');
     temp.innerHTML = content;
@@ -96,7 +88,6 @@ function renderSection(layout, content, termInstance) {
     }
 }
 
-// Commands
 const commands = {
     help() {
         this.echo('Available commands:');
@@ -135,7 +126,6 @@ const commands = {
                 currentPagedFile = filename;
                 currentPageIndex = -1;
 
-                // start pager
                 const parentTerm = this;
                 this.push(function(cmd, t) {
                     if ((cmd || "").trim().toLowerCase() === 'q') {
@@ -146,7 +136,6 @@ const commands = {
                     t.echo("[Pager active] Use ↓ to load more, or 'q' to quit.");
                 }, {prompt:''});
 
-                // initial PAGE_SIZE load
                 for (let i=0; i<PAGE_SIZE && i<pagedSections.length; i++) {
                     currentPageIndex++;
                     renderSection(pagedSections[currentPageIndex].layout,
@@ -162,7 +151,6 @@ const commands = {
     }
 };
 
-// Terminal init
 const term = $('body').terminal(commands, {
     greetings:false,
     prompt:() => `[[;#4e9a06;]guest@][[;#4e9a06;]gdmen_htmaa]:[[;#3465a4;]${currentDirectory}]$  `,
@@ -176,13 +164,11 @@ const term = $('body').terminal(commands, {
     }
 });
 
-// Banner & welcome
 term.echo(asciiBanner);
 term.echo('Welcome to my HTMAA website!');
 term.echo('Type "help" or "cat about" to start.');
 term.echo('');
 
-// Key handler only when pager is active
 term.on('keydown', function(e){
     if (!currentPagedFile || pagedSections.length===0) return;
     if (e.key==="ArrowDown") {
