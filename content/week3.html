@@ -6,36 +6,27 @@
 <h2>Technical Notes</h2>
 <p>
   - <strong>Microcontroller:</strong> RP2040 (dual-core ARM Cortex-M0+) <br>
-  - <strong>Programming Environment:</strong> C/C++ with Pico SDK <br>
-  - <strong>Display:</strong> 1.8” SPI TFT LCD (ST7735 driver) <br>
-  - <strong>Gamepad PCB:</strong> Custom board with tactile button inputs <br>
+  - <strong>Programming Environment:</strong> C/C++ with Arduino IDE <br>
   - <strong>Libraries:</strong> Adafruit GFX / ST7735 driver for graphics, debounce logic for inputs <br>
-  - <strong>Graphics Update Rate:</strong> ~30 FPS for smooth animation <br>
   - <strong>Game Loop:</strong> Single-threaded loop running on one core, leaving second RP2040 core available for potential multitasking <br>
 </p>
 
 <!-- layout: one-column -->
 <h2>Board Selection</h2>
 <p>
-  For this week, I wanted to combine electronics programming with game design. 
-  After looking through several options, I chose the <strong>RP2040 microcontroller</strong> as the main board for programming my Snake game. 
-  The RP2040 offered a strong combination of low cost, fast development cycles, and plenty of community examples for driving small displays and input devices. 
-  It felt like the perfect platform to build something both playful and technically challenging.
+  I chose the <strong>RP2040 microcontroller</strong> as the main board for programming my Snake game. 
 </p>
 
 <!-- layout: one-column -->
 <h2>Initial Programming</h2>
 <p>
   My first step was to verify that the hardware connections were working properly. 
-  I wrote simple test programs to check two key components: 
+  This process consisted of uploading Quentin's code:
 </p>
 <ul>
   <li>The <strong>screen</strong>, to make sure graphics could be drawn and refreshed</li>
   <li>The <strong>gamepad PCB sensing</strong>, to confirm that button inputs were being correctly registered</li>
 </ul>
-<p>
-  These tests gave me confidence that the RP2040 was correctly talking to all parts of the hardware before moving on to game logic.
-</p>
 
 <!-- layout: two-column -->
 <img src="content/media/week3/initial_programming.jpg" alt="Initial programming test">
@@ -46,12 +37,10 @@
 <p>Verifying button sensing on the PCB</p>
 
 <!-- layout: one-column -->
-<h2>Oops! Hardware Failure</h2>
+<h2>Hardware Failure</h2>
 <p>
-  Unfortunately, I ran into a painful lesson in hardware handling. 
-  While carrying the PCB loosely in my backpack, the display was stressed and eventually <strong>snapped off</strong> the board. 
-  The lift tore copper pads off the PCB, leaving the screen connection badly damaged. 
-  This mistake emphasized the importance of proper casing or protective mounting when working with fragile boards.
+  While carrying the PCB loosely in my backpack, the display was stressed and eventually snapped off the board. 
+  The lift tore copper pads off the PCB, leaving the screen disconnected. 
 </p>
 
 <!-- layout: two-column -->
@@ -60,10 +49,6 @@
 
 <!-- layout: one-column -->
 <h2>Snake Gameplay</h2>
-<p>
-  After recovering from the hardware issue, I was able to finalize the Snake game. 
-  The RP2040 handled the gameplay loop smoothly, and the input response from the custom gamepad PCB worked as intended.
-</p>
 
 <h3>Game States</h3>
 <!-- layout: two-column -->
@@ -77,12 +62,3 @@
 <!-- layout: two-column -->
 <img src="content/media/week3/game_end.jpg" alt="Snake game end screen">
 <p>Game over screen</p>
-
-<!-- layout: one-column -->
-<h2>Key Learning Outcomes</h2>
-<p>
-  - <strong>Board Selection:</strong> RP2040 is a versatile and reliable choice for small interactive projects <br>
-  - <strong>Incremental Testing:</strong> Verifying screen and inputs separately helped isolate issues early <br>
-  - <strong>Hardware Handling:</strong> PCBs and soldered screens are fragile – protective mounting is essential <br>
-  - <strong>Game Implementation:</strong> Successfully implemented Snake with responsive controls and multiple game states <br>
-</p>
