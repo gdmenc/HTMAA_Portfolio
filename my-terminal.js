@@ -35,7 +35,69 @@ const textFiles = [
 // Folder where HTML fragments live
 const contentPath = 'content/';
 
-// Initialize terminal commands
+// ----------------------
+// Paging state
+// ----------------------
+let currentPagedFile = null;
+let currentPageIndex = 0;
+let pagedSections = [];
+
+// Split HTML into chunks by <!-- layout -->
+function splitIntoSections(html) {
+    const rawSections = html.split(/<!--\s*layout:\s*(.+?)\s*-->/);
+    const results = [];
+    for (let i = 1; i < rawSections.length; i += 2) {
+        results.push({
+            layout: rawSections[i].trim(),
+            content: rawSections[i + 1] ? rawSections[i + 1].trim() : ""
+        });
+    }
+    return results;
+}
+
+// Render a section with one- or two-column layout
+function renderSection(layout, content, term) {
+    const temp = document.createElement('div');
+    temp.innerHTML = content;
+
+    if (layout === "two-column") {
+        const paragraphs = [...temp.querySelectorAll('p')]
+            .map(p => `<p>${p.innerHTML}</p>`).join('');
+        const imgs = [...temp.querySelectorAll('img')]
+            .map(img => `<img src="${img.getAttribute('src')}" style="max-width:400px; border-radius:12px; margin:5px 0;">`).join('');
+
+        const layoutDiv = $(`
+            <div style="display:flex; gap:20px; align-items:flex-start;">
+                <div style="flex:1; min-width:250px;">
+                    ${paragraphs}
+                </div>
+                <div style="flex:0 0 auto;">
+                    ${imgs}
+                </div>
+            </div>
+        `);
+        term.echo(layoutDiv);
+    } else {
+        [...temp.childNodes].forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                const trimmed = node.textContent.trim();
+                if (trimmed) term.echo(trimmed);
+            } else if (node.tagName === 'P') {
+                term.echo(node.textContent);
+            } else if (node.tagName === 'IMG') {
+                const img = $('<img>', {
+                    src: node.getAttribute('src'),
+                    style: 'max-width:600px; display:block; margin:5px 0; border-radius:12px;'
+                });
+                term.echo(img);
+            }
+        });
+    }
+}
+
+// ----------------------
+// Commands
+// ----------------------
 const commands = {
     help() {
         this.echo('Available commands:');
@@ -44,7 +106,7 @@ const commands = {
         this.echo('  clear        - Clear terminal');
         this.echo('  whoami       - Display current user');
         this.echo('  date         - Show current date and time');
-        this.echo('  cat <file>   - Display file contents (text + images)');
+        this.echo('  cat <file>   - Display file contents (paged)');
         this.echo('  help         - Show this help message');
     },
     ls() {
@@ -82,36 +144,32 @@ const commands = {
             return;
         }
 
-        // Fetch the HTML fragment dynamically
         fetch(`${contentPath}${filename}.html`)
             .then(res => {
                 if (!res.ok) throw new Error('File not found');
                 return res.text();
             })
             .then(html => {
-                // Create a temporary container to extract text
-                const temp = document.createElement('div');
-                temp.innerHTML = html;
+                pagedSections = splitIntoSections(html);
+                currentPagedFile = filename;
+                currentPageIndex = 0;
 
-                // Display text content in terminal
-                this.echo(temp.innerText);
+                this.clear();
+                renderSection(pagedSections[0].layout, pagedSections[0].content, this);
 
-                // Render images below terminal
-                const images = temp.querySelectorAll('img');
-                images.forEach(img => {
-                    const imgEl = document.createElement('img');
-                    imgEl.src = img.src;
-                    imgEl.style.maxWidth = '300px';
-                    imgEl.style.display = 'block';
-                    imgEl.style.margin = '5px 0';
-                    document.body.appendChild(imgEl);
-                });
+                if (pagedSections.length > 1) {
+                    this.echo("\n[Press ↓ to load more]");
+                }
             })
-            .catch(err => this.echo(`cat: ${filename}: ${err.message}`));
+            .catch(err => {
+                this.echo(`cat: ${filename}: ${err.message}`);
+            });
     }
 };
 
-// Initialize terminal
+// ----------------------
+// Terminal init
+// ----------------------
 const term = $('body').terminal(commands, {
     greetings: false,
     prompt: () => `[[;#4e9a06;]guest@][[;#4e9a06;]gdmen_htmaa]:[[;#3465a4;]${currentDirectory}]$  `,
@@ -130,3 +188,27 @@ term.echo(asciiBanner);
 term.echo('Welcome to my HTMAA website!');
 term.echo('Type "help" to see available commands or "cat about" to start exploring.');
 term.echo('');
+
+// ----------------------
+// Global key handlers for paging
+// ----------------------
+$(document).on("keydown", function (e) {
+    if (!currentPagedFile || pagedSections.length === 0) return;
+
+    if (e.key === "ArrowDown") {
+        if (currentPageIndex < pagedSections.length - 1) {
+            currentPageIndex++;
+            renderSection(pagedSections[currentPageIndex].layout, pagedSections[currentPageIndex].content, term);
+        } else {
+            term.echo("\n[End of file]");
+        }
+    } else if (e.key === "ArrowUp") {
+        if (currentPageIndex > 0) {
+            currentPageIndex--;
+            term.clear();
+            for (let i = 0; i <= currentPageIndex; i++) {
+                renderSection(pagedSections[i].layout, pagedSections[i].content, term);
+            }
+        }
+    }
+});
