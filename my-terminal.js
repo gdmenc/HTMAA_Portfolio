@@ -23,131 +23,91 @@ const asciiBanner = [
 "                                                                                                                  "
 ];
 
-
 asciiBanner.forEach(line => console.log(line));
 
 // Current directory state
 let currentDirectory = '~/home/HTMAA';
-const weekDirectories = ['about', 'week1', 'week2', 'week3', 'week4', 'week5', 'week6', 'week7', 'week8', 'week9', 'week10', 'week11', 'week12'];
+const textFiles = [
+    'about','week1','week2','week3','week4','week5','week6',
+    'week7','week8','week9','week10','week11','week12'
+];
 
-// Command implementations
+// Folder where HTML fragments live
+const contentPath = 'content/';
+
+// Initialize terminal commands
 const commands = {
-    help: function() {
+    help() {
         this.echo('Available commands:');
         this.echo('  ls           - List directory contents');
-        this.echo('  cd <dir>     - Change directory (try: cd week1, cd week2, etc.)');
         this.echo('  pwd          - Print working directory');
         this.echo('  clear        - Clear terminal');
         this.echo('  whoami       - Display current user');
         this.echo('  date         - Show current date and time');
-        this.echo('  cat <file>   - Display file contents');
-        this.echo('  tree         - Show directory structure');
+        this.echo('  cat <file>   - Display file contents (text + images)');
         this.echo('  help         - Show this help message');
     },
-    
-    ls: function() {
+    ls() {
         if (currentDirectory === '~/home/HTMAA') {
-            this.echo('about/ week1/  week2/  week3/  week4/  week5/  week6/  week7/  week8/  week9/  week10/  week11/  week12/');
+            this.echo(textFiles.join(' '));
         } else {
-            const weekNum = currentDirectory.split('/').pop().replace('week', '');
-            this.echo(`Week ${weekNum} contents:`);
-            this.echo('  project_files/');
-            this.echo('  documentation/');
-            this.echo('  images/');
-            this.echo('  README.md');
+            this.echo(`No further directories inside ${currentDirectory}`);
         }
     },
-    
-    cd: function(directory) {
-    if (!directory) {
-        // go home
-        window.location.href = '../index.html';
-        return;
-    }
-
-    if (directory === '..' || directory === '../') {
-        // go back to home
-        window.location.href = '../index.html';
-        return;
-    }
-
-    if (weekDirectories.includes(directory) || directory === 'about') {
-        // navigate into that folder’s index.html
-        window.location.href = `subpages/${directory}/index.html`;
-    } else {
-        this.echo(`cd: ${directory}: No such file or directory`);
-    }
-},
-    
-    pwd: function() {
+    pwd() {
         this.echo(currentDirectory);
     },
-    
-    whoami: function() {
+    whoami() {
         this.echo('guest');
     },
-    
-    date: function() {
-        const now = new Date();
-        this.echo(now.toString());
+    date() {
+        this.echo(new Date().toString());
     },
-    
-    cat: function(filename) {
+    cd(directory) {
+        if (!directory || directory === '..') {
+            currentDirectory = '~/home/HTMAA';
+        } else if (textFiles.includes(directory)) {
+            currentDirectory = `~/home/HTMAA/${directory}`;
+        } else {
+            this.echo(`cd: ${directory}: No such file or directory`);
+        }
+    },
+    cat(filename) {
         if (!filename) {
             this.echo('cat: missing file operand');
             return;
         }
-        
-        if (filename === 'README.md') {
-            if (currentDirectory === '~/home/HTMAA') {
-                this.echo('# How to Make (almost) Anything');
-                this.echo('');
-                this.echo('Welcome to my HTMAA portfolio! This is a terminal-based interface');
-                this.echo('where you can explore my weekly projects and documentation.');
-                this.echo('');
-                this.echo('## Navigation:');
-                this.echo('- Use "cd week1", "cd week2", etc. to explore each week');
-                this.echo('- Use "ls" to see what\'s in the current directory');
-                this.echo('- Use "help" to see all available commands');
-                this.echo('');
-                this.echo('## About HTMAA:');
-                this.echo('How to Make (almost) Anything is a course that explores digital');
-                this.echo('fabrication, electronics, and computational design.');
-            } else {
-                const weekNum = currentDirectory.split('/').pop().replace('week', '');
-                this.echo(`# Week ${weekNum} - HTMAA`);
-                this.echo('');
-                this.echo('This week\'s content includes:');
-                this.echo('- Project documentation');
-                this.echo('- Design files and code');
-                this.echo('- Process documentation');
-                this.echo('- Final project outcomes');
-                this.echo('');
-                this.echo('Explore the directories to learn more about this week\'s work!');
-            }
-        } else {
+        if (!textFiles.includes(filename)) {
             this.echo(`cat: ${filename}: No such file or directory`);
+            return;
         }
-    },
-    
-    tree: function() {
-        this.echo('htmaa_portfolio/');
-        this.echo('├── week1/');
-        this.echo('│   ├── project_files/');
-        this.echo('│   ├── documentation/');
-        this.echo('│   ├── images/');
-        this.echo('│   └── README.md');
-        this.echo('├── week2/');
-        this.echo('│   ├── project_files/');
-        this.echo('│   ├── documentation/');
-        this.echo('│   ├── images/');
-        this.echo('│   └── README.md');
-        this.echo('├── week3/');
-        this.echo('│   ├── project_files/');
-        this.echo('│   ├── documentation/');
-        this.echo('│   ├── images/');
-        this.echo('│   └── README.md');
-        this.echo('└── ... (weeks 4-12 follow the same structure)');
+
+        // Fetch the HTML fragment dynamically
+        fetch(`${contentPath}${filename}.html`)
+            .then(res => {
+                if (!res.ok) throw new Error('File not found');
+                return res.text();
+            })
+            .then(html => {
+                // Create a temporary container to extract text
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+
+                // Display text content in terminal
+                this.echo(temp.innerText);
+
+                // Render images below terminal
+                const images = temp.querySelectorAll('img');
+                images.forEach(img => {
+                    const imgEl = document.createElement('img');
+                    imgEl.src = img.src;
+                    imgEl.style.maxWidth = '300px';
+                    imgEl.style.display = 'block';
+                    imgEl.style.margin = '5px 0';
+                    document.body.appendChild(imgEl);
+                });
+            })
+            .catch(err => this.echo(`cat: ${filename}: ${err.message}`));
     }
 };
 
@@ -159,16 +119,14 @@ const term = $('body').terminal(commands, {
     height: '100vh',
     width: '100%',
     checkArity: false,
-    completion: function(string, callback) {
-        const commands = ['help', 'ls', 'cd', 'pwd', 'whoami', 'date', 'cat', 'tree', 'clear'];
-        const dirs = ['week1', 'week2', 'week3', 'week4', 'week5', 'week6', 'week7', 'week8', 'week9', 'week10', 'week11', 'week12'];
-        const suggestions = [...commands, ...dirs];
+    completion(string, callback) {
+        const suggestions = ['help','ls','cd','pwd','whoami','date','cat','clear',...textFiles];
         callback(suggestions.filter(s => s.startsWith(string)));
     }
 });
 
 // Display banner and welcome message
 term.echo(asciiBanner);
-term.echo('Welcome to Guillermo Mendoza Contreras\' HTMAA Portfolio!');
-term.echo('Type "help" to see available commands or "cd week1" to start exploring.');
+term.echo('Welcome to my HTMAA website!');
+term.echo('Type "help" to see available commands or "cat about" to start exploring.');
 term.echo('');
