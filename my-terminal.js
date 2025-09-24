@@ -42,7 +42,7 @@ let currentPagedFile = null;
 let currentPageIndex = 0;
 let pagedSections = [];
 
-// Split HTML into chunks by <!-- layout -->
+// Split HTML into sections by <!-- layout: ... -->
 function splitIntoSections(html) {
     const rawSections = html.split(/<!--\s*layout:\s*(.+?)\s*-->/);
     const results = [];
@@ -55,8 +55,8 @@ function splitIntoSections(html) {
     return results;
 }
 
-// Render a section with one- or two-column layout
-function renderSection(layout, content, term) {
+// Render a section (either two-column or one-column)
+function renderSection(layout, content, termInstance) {
     const temp = document.createElement('div');
     temp.innerHTML = content;
 
@@ -76,20 +76,24 @@ function renderSection(layout, content, term) {
                 </div>
             </div>
         `);
-        term.echo(layoutDiv);
+        termInstance.echo(layoutDiv);
     } else {
+        // one-column: echo nodes in order
         [...temp.childNodes].forEach(node => {
             if (node.nodeType === Node.TEXT_NODE) {
                 const trimmed = node.textContent.trim();
-                if (trimmed) term.echo(trimmed);
-            } else if (node.tagName === 'P') {
-                term.echo(node.textContent);
+                if (trimmed) termInstance.echo(trimmed);
+            } else if (node.tagName === 'P' || node.tagName === 'H1' || node.tagName === 'H2' || node.tagName === 'H3' || node.tagName === 'H4') {
+                termInstance.echo(node.textContent);
             } else if (node.tagName === 'IMG') {
                 const img = $('<img>', {
                     src: node.getAttribute('src'),
                     style: 'max-width:600px; display:block; margin:5px 0; border-radius:12px;'
                 });
-                term.echo(img);
+                termInstance.echo(img);
+            } else {
+                // fallback: echo outerHTML for unusual nodes
+                termInstance.echo(node.outerHTML || node.textContent);
             }
         });
     }
@@ -144,6 +148,7 @@ const commands = {
             return;
         }
 
+        // Fetch fragment
         fetch(`${contentPath}${filename}.html`)
             .then(res => {
                 if (!res.ok) throw new Error('File not found');
@@ -154,12 +159,35 @@ const commands = {
                 currentPagedFile = filename;
                 currentPageIndex = 0;
 
-                this.clear();
+                // Do NOT clear the terminal (avoids banner "reset" side-effects)
+                // Append the first section
                 renderSection(pagedSections[0].layout, pagedSections[0].content, this);
 
                 if (pagedSections.length > 1) {
-                    this.echo("\n[Press ↓ to load more]");
+                    this.echo("\n[Press ↓ to load more — press 'q' and Enter to quit pager]");
+                } else {
+                    this.echo("\n[End of file]");
                 }
+
+                // Enter a simple "pager" interpreter that blocks other commands.
+                // While in this interpreter, only 'q' will exit; other commands show a hint.
+                const parentTerm = this;
+                this.push(function (command, pushedTerm) {
+                    const cmd = (command || "").trim().toLowerCase();
+                    if (cmd === 'q' || cmd === 'quit') {
+                        // exit pager
+                        currentPagedFile = null;
+                        currentPageIndex = 0;
+                        pagedSections = [];
+                        pushedTerm.pop();
+                        return;
+                    }
+                    // any other typed command during pager is not executed
+                    pushedTerm.echo("[Pager active] Use ↓ to load more, or type 'q' then Enter to quit pager.");
+                }, {
+                    prompt: '' // empty prompt gives the "hang" feel
+                });
+
             })
             .catch(err => {
                 this.echo(`cat: ${filename}: ${err.message}`);
@@ -183,7 +211,7 @@ const term = $('body').terminal(commands, {
     }
 });
 
-// Display banner and welcome message
+// Display banner and welcome message (only once, at init)
 term.echo(asciiBanner);
 term.echo('Welcome to my HTMAA website!');
 term.echo('Type "help" to see available commands or "cat about" to start exploring.');
@@ -195,20 +223,21 @@ term.echo('');
 $(document).on("keydown", function (e) {
     if (!currentPagedFile || pagedSections.length === 0) return;
 
+    // intercept arrow keys while pager is active
     if (e.key === "ArrowDown") {
+        e.preventDefault();
         if (currentPageIndex < pagedSections.length - 1) {
             currentPageIndex++;
             renderSection(pagedSections[currentPageIndex].layout, pagedSections[currentPageIndex].content, term);
+            if (currentPageIndex === pagedSections.length - 1) {
+                term.echo("\n[End of file — type 'q' and Enter to exit pager]");
+            }
         } else {
-            term.echo("\n[End of file]");
+            term.echo("\n[End of file — type 'q' and Enter to exit pager]");
         }
     } else if (e.key === "ArrowUp") {
-        if (currentPageIndex > 0) {
-            currentPageIndex--;
-            term.clear();
-            for (let i = 0; i <= currentPageIndex; i++) {
-                renderSection(pagedSections[i].layout, pagedSections[i].content, term);
-            }
-        }
+        e.preventDefault();
+        // Rewinding is not enabled (avoids clearing/re-render complexity).
+        term.echo("[Pager] Rewind not supported in this build. Type 'q' then Enter to quit and re-open if you want to restart reading.");
     }
 });
