@@ -31,12 +31,61 @@ const asciiBanner = [
 "                     ░ ░                                                              "
 ];
 
-let currentDirectory = '~/home/HTMAA';
-const textFiles = [
-    'about','week1','week2','week3','week4','week5','week6',
-    'week7','week8','week9','week10','week11','week12'
-];
-const contentPath = 'content/';
+// initialize global variables
+globalThis.currentDirectory = '~/home/HTMAA';
+globalThis.contentPath = 'HTMAA';
+globalThis.directories = ['week1', 'week2', 'week3', 'week4', 'week5', 'week6', 'week7', 'week8', 'week9', 'week10', 'week11', 'final_project'];
+globalThis.project_files = ['about.html'];
+globalThis.sub_directories_dict = null;
+
+function getDirectories() {
+    directories_mapping = fetch('directories_mapping.json')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        return response.json();
+      });
+    return directories_mapping;
+}
+
+function updateDirectoriesAndFiles(target_directory) {
+    getDirectories().then(directories_mapping => {
+        if (target_directory.includes('media')) {
+            globalThis.project_files = sub_directories_dict['media'];
+            globalThis.directories = []
+        }
+        if (target_directory.includes('project_files')) {
+            globalThis.project_files = sub_directories_dict['project_files'];
+            globalThis.directories = []
+        }
+        if (target_directory in directories_mapping) {
+            globalThis.project_files = directories_mapping[target_directory][1]['project_files'];
+            globalThis.sub_directories_dict = directories_mapping[target_directory][0]['directories'];
+            if (target_directory.includes('week')) {
+                globalThis.directories = Object.keys(globalThis.sub_directories_dict);
+            }
+            else {
+                globalThis.directories = globalThis.sub_directories_dict;
+            }
+        }
+    });
+}
+
+function ls_output() {
+    output = [];
+    globalThis.project_files.forEach(function(file, index) {
+        output.push(file);
+    })
+    globalThis.directories.forEach(function(directory, index) {
+        if (typeof directory === "object") {
+            const keys = Object.keys(directory);
+            output.push(`[[;#3465a4;]${keys[0]}]`);
+        }
+        else {
+            output.push(`[[;#3465a4;]${directory}]`);
+        }
+    });
+    return output
+}
 
 const PAGE_SIZE = 3;
 let currentPagedFile = null;
@@ -88,38 +137,65 @@ function renderSection(layout, content, termInstance) {
     }
 }
 
+// define command response to be used in the website
 const commands = {
+    // help command to display all possible commands and short summary of what they do
     help() {
         this.echo('Available commands:');
-        this.echo('  ls           - List directory contents');
-        this.echo('  pwd          - Print working directory');
-        this.echo('  clear        - Clear terminal');
-        this.echo('  whoami       - Display current user');
-        this.echo('  date         - Show current date and time');
-        this.echo('  cat <file>   - Display file contents (paged)');
-        this.echo('  help         - Show this help message');
+        this.echo('  ls                 - List directory contents');
+        this.echo('  w3m <html file>    - Load webpage from local file')
+        this.echo('  wget <file>        - Download file')
+        this.echo('  cat <file>         - Display file contents');
+        this.echo('  clear              - Clear terminal');
+        this.echo('  help               - Show this help message');
     },
-    ls() {
-        if (currentDirectory === '~/home/HTMAA') {
-            this.echo(textFiles.join(' '));
-        } else {
-            this.echo(`No further directories inside ${currentDirectory}`);
+    // ls to display all the files in the current directory
+    ls(dir) { 
+        if (!dir) {
+            this.echo(ls_output());
+        }
+        else if (directories.includes(dir)) {
+            updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
+            this.echo(ls_output());
+            updateDirectoriesAndFiles(currentDirectory);
+        }
+        else {
+            this.echo(`ls: ${dir}: No such file or directory`);
         }
     },
-    pwd() { this.echo(currentDirectory); },
-    whoami() { this.echo('guest'); },
-    date() { this.echo(new Date().toString()); },
     cd(dir) {
-        if (!dir || dir === '..') currentDirectory = '~/home/HTMAA';
-        else if (textFiles.includes(dir)) currentDirectory = `~/home/HTMAA/${dir}`;
-        else this.echo(`cd: ${dir}: No such file or directory`);
-    },
-    cat(filename) {
-        if (!filename) { this.echo('cat: missing file operand'); return; }
-        if (!textFiles.includes(filename)) {
-            this.echo(`cat: ${filename}: No such file or directory`); return;
+        if (dir === '~') {
+            globalThis.currentDirectory = '~/home/HTMAA';
+            globalThis.contentPath = 'HTMAA';
         }
-        fetch(`${contentPath}${filename}.html`)
+        else if (dir === '..' && currentDirectory != '~/home/HTMAA') {
+            const lastIndex = currentDirectory.lastIndexOf('/');
+            currentDirectory = currentDirectory.substring(0, lastIndex);
+            
+            const cd_move = contentPath.lastIndexOf('/');
+            contentPath = contentPath.substring(0, cd_move);
+        }
+        else if (directories != null && directories.includes(dir)) {
+            currentDirectory = `${currentDirectory}/${dir}`;
+            contentPath = `${contentPath}/${dir}`;
+        }
+        else if (directories != null && dir != '..' && !directories.includes(dir)) {
+            this.echo(`cd: ${dir}: No such file or directory`);
+        }
+        updateDirectoriesAndFiles(currentDirectory);
+    },
+    // w3m to create subpage
+    w3m(filename) {
+        if (!filename) {
+            this.echo('w3m: missing html filename');
+            return;
+        }
+        if (!project_files.includes(filename)){
+            this.echo(`w3m: ${filename}: No such file`)
+            return;
+        }
+        const fileUrl = `${contentPath}/${filename}`;
+        fetch(fileUrl)
             .then(res => { if (!res.ok) throw new Error('File not found'); return res.text(); })
             .then(html => {
                 pagedSections = splitIntoSections(html);
@@ -147,9 +223,65 @@ const commands = {
                     this.echo("\n[End of file — enter 'q' to quit]");
                 }
             })
-            .catch(err => this.echo(`cat: ${filename}: ${err.message}`));
-    }
-};
+            .catch(err => this.echo(`w3m: ${filename}: ${err.message}`));
+    },
+    // wget to download a file
+    wget(filename) {
+        if (!filename) {
+            this.echo('wget: missing filename');
+            this.echo('Usage: wget [OPTION]... [FILENAME]...')
+            return;
+        }
+        if (!project_files.includes(filename)) {
+            this.echo(`wget: ${filename}: No such file or directory`); 
+            return;
+        }
+        const fileUrl = `${contentPath}/${filename}`;
+        fetch(fileUrl)
+        .then(res => {
+            if (!res.ok) throw new Error('File not found');
+            return res.blob(); // use blob so we can handle binary files too
+        })
+        .then(blob => {
+            // Create a temporary <a> element
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = filename; // suggest the original filename
+            document.body.appendChild(a);
+            a.click(); // trigger the download
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url); // clean up
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            this.echo(`${hours}:${minutes}:${seconds} - '${filename}' saved`);
+        })
+        .catch(err => {
+            this.echo(`wget: error downloading ${filename}: ${err.message}`);
+        });
+    },
+    // cat to show file content
+    cat(filename) {
+        if (!filename) {
+            this.echo('cat: missing filename');
+            return;
+        }
+        if (!project_files.includes(filename)) {
+            this.echo(`cat: ${filename}: No such file or directory`); return;
+        }
+        if (project_files.includes(filename)) {
+            fetch(`${contentPath}/${filename}`) 
+                .then(res => { if (!res.ok) throw new Error ('File not found'); 
+                    return res.text();
+                })
+                .then(file => {
+                    this.echo(file)
+                })
+        }
+    },
+}
 
 const term = $('body').terminal(commands, {
     greetings:false,
@@ -159,15 +291,10 @@ const term = $('body').terminal(commands, {
     width:'100%',
     checkArity:false,
     completion(str,cb){
-        const sugg=['help','ls','cd','pwd','whoami','date','cat','clear',...textFiles];
+        const sugg=['help','ls','cd','cat','clear',...directories];
         cb(sugg.filter(s=>s.startsWith(str)));
     }
 });
-
-term.echo(asciiBanner);
-term.echo('Welcome to my HTMAA website!');
-term.echo('Type "help" or "cat about" to start.');
-term.echo('');
 
 term.on('keydown', function(e){
     if (!currentPagedFile || pagedSections.length===0) return;
@@ -183,3 +310,9 @@ term.on('keydown', function(e){
         }
     }
 });
+
+// intialized state
+term.echo(asciiBanner);
+term.echo('Welcome to my HTMAA website!');
+term.echo('Type "help" or "w3m about.html" to start.');
+term.echo('');

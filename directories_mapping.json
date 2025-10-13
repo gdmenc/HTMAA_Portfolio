@@ -1,0 +1,259 @@
+{
+    "~/home/HTMAA": [
+        {
+            "directories": [
+                "week1",
+                "week2",
+                "week3",
+                "week4",
+                "week5",
+                "week6",
+                "week7",
+                "week8",
+                "week9",
+                "week10",
+                "week11",
+                "week12", 
+                "final_project"
+            ]
+        },
+        {
+            "project_files": [
+                "about.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week1": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week1.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week2": [
+        {
+            "directories": {
+                    "media": [
+                        "corner_cad.jpg",
+                        "defining_cutouts_cad.jpg",
+                        "full_cad_parameters_list.jpg",
+                        "full_cad.jpg",
+                        "full_cutout.jpg",
+                        "hinge1.jpg",
+                        "hinge2.jpg",
+                        "spacex-dragon-logo.png",
+                        "swivel_1.jpg",
+                        "swivel_2.jpg"
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week2.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week3": [
+        {
+            "directories": {
+                    "media": [
+                        "broken_screen.jpg",
+                        "game_end.jpg",
+                        "game_start.jpg",
+                        "initial_programming.jpg",
+                        "paused_game.jpg"
+                    ],
+                    "project_files": [
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week3.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week4": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week4.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week5": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week5.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week6": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week6.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week7": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week7.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week8": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week8.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week9": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week9.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week10": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week10.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week11": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week11.html",
+                "group_assignment.html"
+            ]
+        }
+    ],
+    "~/home/HTMAA/week12": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week12.html",
+                "group_assignment"
+            ]
+        }
+    ],
+    "~/home/HTMAA/final_project": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "final_project.html"
+            ]
+        }
+    ]
+}
