@@ -194,6 +194,15 @@ const commands = {
             this.echo(`w3m: ${filename}: No such file`)
             return;
         }
+        // special cases of offsite loading
+        if (filename.includes('group')) {
+            console.log('Query group site');
+            return;
+        }
+        if (filename.includes('gpt')) {
+            console.log('ChatGPT logs');
+            return;
+        }
         const fileUrl = `${contentPath}/${filename}`;
         fetch(fileUrl)
             .then(res => { if (!res.ok) throw new Error('File not found'); return res.text(); })
@@ -291,7 +300,7 @@ const term = $('body').terminal(commands, {
     width:'100%',
     checkArity:false,
     completion(str,cb){
-        const sugg=['help','ls','cd','cat','clear',...directories];
+        const sugg=['help','ls','cd','cat','wget','w3m','clear',...directories];
         cb(sugg.filter(s=>s.startsWith(str)));
     }
 });
@@ -313,6 +322,6 @@ term.on('keydown', function(e){
 
 // intialized state
 term.echo(asciiBanner);
-term.echo('Welcome to my HTMAA website!');
-term.echo('Type "help" or "w3m about.html" to start.');
+term.echo('Welcome to Guillermo\'s How to Make (almost) Anything website!');
+term.echo('Entter "help" or "w3m about.html" to start,');
 term.echo('');
