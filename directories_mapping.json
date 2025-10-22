@@ -27,8 +27,19 @@
         {
             "directories": {
                     "media": [
+                        "corner_cad.jpg",
+                        "defining_cutouts_cad.jpg",
+                        "full_cad_parameters_list.jpg",
+                        "full_cad.jpg",
+                        "full_cutout.jpg",
+                        "hinge1.jpg",
+                        "hinge2.jpg",
+                        "spacex-dragon-logo.png",
+                        "swivel_1.jpg",
+                        "swivel_2.jpg"
                     ],
                     "project_files": [
+                        "terminal.js"
                     ]
                 }
         },
@@ -43,16 +54,6 @@
         {
             "directories": {
                     "media": [
-                        "corner_cad.jpg",
-                        "defining_cutouts_cad.jpg",
-                        "full_cad_parameters_list.jpg",
-                        "full_cad.jpg",
-                        "full_cutout.jpg",
-                        "hinge1.jpg",
-                        "hinge2.jpg",
-                        "spacex-dragon-logo.png",
-                        "swivel_1.jpg",
-                        "swivel_2.jpg"
                     ],
                     "project_files": [
 
@@ -61,8 +62,7 @@
         },
         {
             "project_files": [
-                "week2.html",
-                "group_assignment.html"
+                "week2.html"
             ]
         }
     ],
