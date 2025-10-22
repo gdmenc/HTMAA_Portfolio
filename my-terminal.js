@@ -1,35 +1,51 @@
 const asciiBanner = [
-" ██░ ██  ▒█████   █     █░   ▄▄▄█████▓ ▒█████      ███▄ ▄███▓ ▄▄▄       ██ ▄█▀▓█████ ",
-"▓██░ ██▒▒██▒  ██▒▓█░ █ ░█░   ▓  ██▒ ▓▒▒██▒  ██▒   ▓██▒▀█▀ ██▒▒████▄     ██▄█▒ ▓█   ▀ ",
-"▒██▀▀██░▒██░  ██▒▒█░ █ ░█    ▒ ▓██░ ▒░▒██░  ██▒   ▓██    ▓██░▒██  ▀█▄  ▓███▄░ ▒███   ",
-"░▓█ ░██ ▒██   ██░░█░ █ ░█    ░ ▓██▓ ░ ▒██   ██░   ▒██    ▒██ ░██▄▄▄▄██ ▓██ █▄ ▒▓█  ▄ ",
-"░▓█▒░██▓░ ████▓▒░░░██▒██▓      ▒██▒ ░ ░ ████▓▒░   ▒██▒   ░██▒ ▓█   ▓██▒▒██▒ █▄░▒████▒",
-" ▒ ░░▒░▒░ ▒░▒░▒░ ░ ▓░▒ ▒       ▒ ░░   ░ ▒░▒░▒░    ░ ▒░   ░  ░ ▒▒   ▓▒█░▒ ▒▒ ▓▒░░ ▒░ ░",
-" ▒ ░▒░ ░  ░ ▒ ▒░   ▒ ░ ░         ░      ░ ▒ ▒░    ░  ░      ░  ▒   ▒▒ ░░ ░▒ ▒░ ░ ░  ░",
-" ░  ░░ ░░ ░ ░ ▒    ░   ░       ░      ░ ░ ░ ▒     ░      ░     ░   ▒   ░ ░░ ░    ░   ",
-" ░  ░  ░    ░ ░      ░                    ░ ░            ░         ░  ░░  ░      ░  ░",
+`[[;#800000;]  ██░ ██  ▒█████   █     █░   ▄▄▄█████▓ ▒█████      ███▄ ▄███▓ ▄▄▄       ██ ▄█▀▓█████ ]`,
+`[[;#800000;] ▓██░ ██▒▒██▒  ██▒▓█░ █ ░█░   ▓  ██▒ ▓▒▒██▒  ██▒   ▓██▒▀█▀ ██▒▒████▄     ██▄█▒ ▓█   ▀ ]`,
+`[[;#800000;] ▒██▀▀██░▒██░  ██▒▒█░ █ ░█    ▒ ▓██░ ▒░▒██░  ██▒   ▓██    ▓██░▒██  ▀█▄  ▓███▄░ ▒███   ]`,
+`[[;#800000;] ░▓█ ░██ ▒██   ██░░█░ █ ░█    ░ ▓██▓ ░ ▒██   ██░   ▒██    ▒██ ░██▄▄▄▄██ ▓██ █▄ ▒▓█  ▄ ]`,
+`[[;#800000;] ░▓█▒░██▓░ ████▓▒░░░██▒██▓      ▒██▒ ░ ░ ████▓▒░   ▒██▒   ░██▒ ▓█   ▓██▒▒██▒ █▄░▒████▒]`,
+`[[;#800000;]  ▒ ░░▒░▒░ ▒░▒░▒░ ░ ▓░▒ ▒       ▒ ░░   ░ ▒░▒░▒░    ░ ▒░   ░  ░ ▒▒   ▓▒█░▒ ▒▒ ▓▒░░ ▒░ ░]`,
+`[[;#800000;]  ▒ ░▒░ ░  ░ ▒ ▒░   ▒ ░ ░         ░      ░ ▒ ▒░    ░  ░      ░  ▒   ▒▒ ░░ ░▒ ▒░ ░ ░  ░]`,
+`[[;#800000;]  ░  ░░ ░░ ░ ░ ▒    ░   ░       ░      ░ ░ ░ ▒     ░      ░     ░   ▒   ░ ░░ ░    ░   ]`,
+`[[;#800000;]  ░  ░  ░    ░ ░      ░                    ░ ░            ░         ░  ░░  ░      ░  ░]`,
 "                                                                                      ",
-" ▄▄▄       ██▓     ███▄ ▄███▓ ▒█████    ██████ ▄▄▄█████▓                             ",
-"▒████▄    ▓██▒    ▓██▒▀█▀ ██▒▒██▒  ██▒▒██    ▒ ▓  ██▒ ▓▒                             ",
-"▒██  ▀█▄  ▒██░    ▓██    ▓██░▒██░  ██▒░ ▓██▄   ▒ ▓██░ ▒░                             ",
-"░██▄▄▄▄██ ▒██░    ▒██    ▒██ ▒██   ██░  ▒   ██▒░ ▓██▓ ░                              ",
-" ▓█   ▓██▒░██████▒▒██▒   ░██▒░ ████▓▒░▒██████▒▒  ▒██▒ ░                              ",
-" ▒▒   ▓▒█░░ ▒░▓  ░░ ▒░   ░  ░░ ▒░▒░▒░ ▒ ▒▓▒ ▒ ░  ▒ ░░                                ",
-"  ▒   ▒▒ ░░ ░ ▒  ░░  ░      ░  ░ ▒ ▒░ ░ ░▒  ░ ░    ░                                 ",
-"  ░   ▒     ░ ░   ░      ░   ░ ░ ░ ▒  ░  ░  ░    ░                                    ",
-"      ░  ░    ░  ░       ░       ░ ░        ░                                         ",
-"                                                                                      ",
-" ▄▄▄       ███▄    █▓██   ██▓▄▄▄█████▓ ██░ ██  ██▓ ███▄    █   ▄████                 ",
-"▒████▄     ██ ▀█   █ ▒██  ██▒▓  ██▒ ▓▒▓██░ ██▒▓██▒ ██ ▀█   █  ██▒ ▀█▒                ",
-"▒██  ▀█▄  ▓██  ▀█ ██▒ ▒██ ██░▒ ▓██░ ▒░▒██▀▀██░▒██▒▓██  ▀█ ██▒▒██░▄▄▄░                ",
-"░██▄▄▄▄██ ▓██▒  ▐▌██▒ ░ ▐██▓░░ ▓██▓ ░ ░▓█ ░██ ░██░▓██▒  ▐▌██▒░▓█  ██▓                ",
-" ▓█   ▓██▒▒██░   ▓██░ ░ ██▒▓░  ▒██▒ ░ ░▓█▒░██▓░██░▒██░   ▓██░░▒▓███▀▒                ",
-" ▒▒   ▓▒█░░ ▒░   ▒ ▒   ██▒▒▒   ▒ ░░    ▒ ░░▒░▒░▓  ░ ▒░   ▒ ▒  ░▒   ▒                  ",
-"  ▒   ▒▒ ░░ ░░   ░ ▒░▓██ ░▒░     ░     ▒ ░▒░ ░ ▒ ░░ ░░   ░ ▒░  ░   ░                  ",
-"  ░   ▒      ░   ░ ░ ▒ ▒ ░░    ░       ░  ░░ ░ ▒ ░   ░   ░ ░ ░ ░   ░                  ",
-"      ░  ░         ░ ░ ░               ░  ░  ░ ░           ░       ░                 ",
-"                     ░ ░                                                              "
+`[[;#800000;]         ▄▄▄       ██▓     ███▄ ▄███▓ ▒█████    ██████ ▄▄▄█████▓                             ]`,
+`[[;#800000;]         ▒████▄    ▓██▒    ▓██▒▀█▀ ██▒▒██▒  ██▒▒██    ▒ ▓  ██▒ ▓▒                             ]`,
+`[[;#800000;]         ▒██  ▀█▄  ▒██░    ▓██    ▓██░▒██░  ██▒░ ▓██▄   ▒ ▓██░ ▒░                             ]`,
+`[[;#800000;]         ░██▄▄▄▄██ ▒██░    ▒██    ▒██ ▒██   ██░  ▒   ██▒░ ▓██▓ ░                              ]`,
+`[[;#800000;]          ▓█   ▓██▒░██████▒▒██▒   ░██▒░ ████▓▒░▒██████▒▒  ▒██▒ ░                              ]`,
+`[[;#800000;]          ▒▒   ▓▒█░░ ▒░▓  ░░ ▒░   ░  ░░ ▒░▒░▒░ ▒ ▒▓▒ ▒ ░  ▒ ░░                                ]`,
+`[[;#800000;]           ▒   ▒▒ ░░ ░ ▒  ░░  ░      ░  ░ ▒ ▒░ ░ ░▒  ░ ░    ░                                 ]`,
+`[[;#800000;]           ░   ▒     ░ ░   ░      ░   ░ ░ ░ ▒  ░  ░  ░    ░                                    ]`,
+`[[;#800000;]            ░  ░    ░  ░       ░       ░ ░        ░                                         ]`,
+`[[;#800000;]                                                                                      ]`,
+`[[;#800000;]    ▄▄▄       ███▄    █▓██   ██▓▄▄▄█████▓ ██░ ██  ██▓ ███▄    █   ▄████                 ]`,
+`[[;#800000;]   ▒████▄     ██ ▀█   █ ▒██  ██▒▓  ██▒ ▓▒▓██░ ██▒▓██▒ ██ ▀█   █  ██▒ ▀█▒                ]`,
+`[[;#800000;]   ▒██  ▀█▄  ▓██  ▀█ ██▒ ▒██ ██░▒ ▓██░ ▒░▒██▀▀██░▒██▒▓██  ▀█ ██▒▒██░▄▄▄░                ]`,
+`[[;#800000;]   ░██▄▄▄▄██ ▓██▒  ▐▌██▒ ░ ▐██▓░░ ▓██▓ ░ ░▓█ ░██ ░██░▓██▒  ▐▌██▒░▓█  ██▓                ]`,
+`[[;#800000;]    ▓█   ▓██▒▒██░   ▓██░ ░ ██▒▓░  ▒██▒ ░ ░▓█▒░██▓░██░▒██░   ▓██░░▒▓███▀▒                ]`,
+`[[;#800000;]    ▒▒   ▓▒█░░ ▒░   ▒ ▒   ██▒▒▒   ▒ ░░    ▒ ░░▒░▒░▓  ░ ▒░   ▒ ▒  ░▒   ▒                  ]`,
+`[[;#800000;]     ▒   ▒▒ ░░ ░░   ░ ▒░▓██ ░▒░     ░     ▒ ░▒░ ░ ▒ ░░ ░░   ░ ▒░  ░   ░                  ]`,
+`[[;#800000;]     ░   ▒      ░   ░ ░ ▒ ▒ ░░    ░       ░  ░░ ░ ▒ ░   ░   ░ ░ ░ ░   ░                  ]`,
+`[[;#800000;]         ░  ░         ░ ░ ░               ░  ░  ░ ░           ░       ░                 ]`,
+`[[;#800000;]                        ░ ░                                                              ]`
 ];
+const schedule = [
+    "Schedule for the semester:",
+    "   week1: project management and computer-controlled cutting",
+    "   week2: embedded programming",
+    "   week3: 3D scanning and printing",
+    "   week4: electronics design",
+    "   week5: electronics production",
+    "   week6: computer-controlled machining",
+    "   week7: input devices",
+    "   week8: output devices",
+    "   week9: molding and casting",
+    "   week10: mechanical, machine design; midterm review",
+    "   week11: networking and communications",
+    "   week12: interface and application programming",
+    "   week13: wildcard week"
+]
 
 // initialize global variables
 globalThis.currentDirectory = '~/home/HTMAA';
@@ -107,17 +123,36 @@ function splitIntoSections(html) {
 function renderSection(layout, content, termInstance) {
     const temp = document.createElement('div');
     temp.innerHTML = content;
+
     if (layout === "two-column") {
-        const paragraphs = [...temp.querySelectorAll('p')].map(p => `<p>${p.innerHTML}</p>`).join('');
-        const imgs = [...temp.querySelectorAll('img')].map(img => 
+        const paragraphs = [...temp.querySelectorAll('p')]
+            .map(p => `<p>${p.innerHTML}</p>`)
+            .join('');
+
+        const imgElements = [...temp.querySelectorAll('img')];
+        const imgs = imgElements.map(img =>
             `<img src="${img.getAttribute('src')}" style="max-width:400px; border-radius:12px; margin:5px 0;">`
-        ).join('');
-        const layoutDiv = $(`
-            <div style="display:flex; gap:20px; align-items:flex-start;">
-                <div style="flex:1; min-width:250px;">${paragraphs}</div>
-                <div style="flex:0 0 auto;">${imgs}</div>
-            </div>
-        `);
+        );
+
+        let layoutDiv;
+
+        if (paragraphs) {
+            layoutDiv = $(`
+                <div style="display:flex; gap:20px; align-items:flex-start;">
+                    <div style="flex:1; min-width:250px;">${paragraphs}</div>
+                    <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px;">
+                        ${imgs.join('')}
+                    </div>
+                </div>
+            `);
+        } else {
+            layoutDiv = $(`
+                <div style="display:flex; flex-direction:row; gap:10px;">
+                    ${imgs.join('')}
+                </div>
+            `);
+        }
+
         termInstance.echo(layoutDiv);
     } else {
         [...temp.childNodes].forEach(node => {
@@ -127,8 +162,10 @@ function renderSection(layout, content, termInstance) {
             } else if (['P','H1','H2','H3','H4'].includes(node.tagName)) {
                 termInstance.echo(node.textContent);
             } else if (node.tagName === 'IMG') {
-                const img = $('<img>', {src: node.getAttribute('src'),
-                    style:'max-width:600px;display:block;margin:5px 0;border-radius:12px;'});
+                const img = $('<img>', {
+                    src: node.getAttribute('src'),
+                    style: 'max-width:600px;display:block;margin:5px 0;border-radius:12px;'
+                });
                 termInstance.echo(img);
             } else {
                 termInstance.echo(node.outerHTML || node.textContent);
@@ -136,6 +173,7 @@ function renderSection(layout, content, termInstance) {
         });
     }
 }
+
 
 // define command response to be used in the website
 const commands = {
@@ -156,7 +194,7 @@ const commands = {
         }
         else if (directories.includes(dir)) {
             updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
-            this.echo(ls_output());
+            this.echo(ls_output(dir));
             updateDirectoriesAndFiles(currentDirectory);
         }
         else {
@@ -300,7 +338,7 @@ const term = $('body').terminal(commands, {
     width:'100%',
     checkArity:false,
     completion(str,cb){
-        const sugg=['help','ls','cd','cat','wget','w3m','clear',...directories];
+        const sugg=['help','ls','cd','cat','wget','w3m','clear',...directories,...project_files];
         cb(sugg.filter(s=>s.startsWith(str)));
     }
 });
@@ -323,5 +361,6 @@ term.on('keydown', function(e){
 // intialized state
 term.echo(asciiBanner);
 term.echo('Welcome to Guillermo\'s How to Make (almost) Anything website!');
-term.echo('Entter "help" or "w3m about.html" to start,');
+term.echo(schedule);
+term.echo('Enter "help" or "w3m about.html" to start.');
 term.echo('');
