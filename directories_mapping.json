@@ -125,6 +125,19 @@
         {
             "directories": {
                     "media": [
+                        "circular_table.jpg",
+                        "cnc_software.jpg",
+                        "cut_out_supports.jpg",
+                        "final_version.jpg",
+                        "milling_photo1.jpg",
+                        "slicer_for_fusion_vid.jpg",
+                        "slicer_for_fusion.jpg",
+                        "spray_paint_1.jpg",
+                        "spray_paint_2.jpg",
+                        "square_design.jpg",
+                        "supports.jpg",
+                        "table_inspiration_1.jpg",
+                        "table_inspiration_2.jpg"
                     ],
                     "project_files": [
 
