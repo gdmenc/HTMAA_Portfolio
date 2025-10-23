@@ -88,6 +88,8 @@ function updateDirectoriesAndFiles(target_directory) {
 
 function ls_output() {
     output = [];
+    console.log(globalThis.project_files)
+    console.log(globalThis.directories)
     globalThis.project_files.forEach(function(file, index) {
         output.push(file);
     })
