@@ -185,12 +185,13 @@ const commands = {
     // help command to display all possible commands and short summary of what they do
     help() {
         this.echo('Available commands:');
-        this.echo('  ls                 - List directory contents');
-        this.echo('  w3m <html file>    - Load webpage from local file')
-        this.echo('  wget <file>        - Download file')
-        this.echo('  cat <file>         - Display file contents');
-        this.echo('  clear              - Clear terminal');
-        this.echo('  help               - Show this help message');
+        this.echo('  ls                      - List directory contents');
+        this.echo('  w3m <html file>         - Load webpage from local file');
+        this.echo('  wget <file>             - Download file');
+        this.echo('  python open3d.py <file> - Visualize 3D Model');
+        this.echo('  cat <file>              - Display file contents');
+        this.echo('  clear                   - Clear terminal');
+        this.echo('  help                    - Show this help message');
     },
     // ls to display all the files in the current directory
     ls(dir) { 

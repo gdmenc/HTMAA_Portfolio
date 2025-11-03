@@ -54,6 +54,11 @@
         {
             "directories": {
                     "media": [
+                        "broken_screen.jpg",
+                        "game_end.jpg",
+                        "game_start.jpg",
+                        "initial_programming.jpg",
+                        "paused_game.jpg"
                     ],
                     "project_files": [
 
@@ -70,11 +75,13 @@
         {
             "directories": {
                     "media": [
-                        "broken_screen.jpg",
-                        "game_end.jpg",
-                        "game_start.jpg",
-                        "initial_programming.jpg",
-                        "paused_game.jpg"
+                        "final_body.jpg",
+                        "final_shell.jpg",
+                        "full_shot_front.jpg",
+                        "full_shot_side.jpg",
+                        "guilty_spark.jpg",
+                        "initial_outer_shell.jpg",
+                        "initial_sphere.jpg"
                     ],
                     "project_files": [
                     ]
