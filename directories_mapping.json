@@ -276,6 +276,23 @@
             ]
         }
     ],
+    "~/home/HTMAA/week13": [
+        {
+            "directories": {
+                    "media": [
+                    ],
+                    "project_files": [
+
+                    ]
+                }
+        },
+        {
+            "project_files": [
+                "week13.html",
+                "group_assignment"
+            ]
+        }
+    ],
     "~/home/HTMAA/final_project": [
         {
             "directories": {
