@@ -1,44 +1,51 @@
 <!-- layout: one-column -->
 <h2>Final Project: Interactive BMO</h2>
-<p>For my final project, I’m creating an <strong>interactive BMO</strong> inspired by the character from <em>Adventure Time</em>. My goal is to design a small, emotionally expressive robot that can interact with people using a screen, microphone, and speaker. Beyond being a fun and nostalgic project, this BMO serves as an exploration of how embedded AI systems can perceive and respond to humans in meaningful ways.</p>
+<p>For my final project, I’m creating an <strong>interactive BMO</strong> inspired by the character from <em>Adventure Time</em>. My goal is to design a small, emotionally expressive robot that can interact with people using a screen, microphone, and speaker. Beyond being a fun and nostalgic project, this BMO explores how embedded AI systems can perceive and respond to humans in expressive, meaningful ways.</p>
 <img src="HTMAA/final_project/media/bmo_ref_image.jpg" alt="BMO reference image from Adventure Time">
-<p>The inspiration came from NVIDIA’s <strong>Blue robot</strong>, which demonstrates expressive human–AI interaction through emotional feedback. I wanted to capture a bit of that same liveliness and personality — bringing BMO to life as both a nostalgic companion and a testbed for embedded AI experimentation.</p>
+<p>The project draws inspiration from NVIDIA’s <strong>Blue robot</strong>, which demonstrates emotional feedback through facial expression and tone. I wanted to capture that same liveliness and personality — blending nostalgia with embedded AI experimentation to make BMO feel like a living, reactive companion.</p>
 <img src="HTMAA/final_project/media/nvidia_blue.jpg">
 <!-- layout: one-column -->
 <h2>Overall Design Concept</h2>
-<p>The interactive BMO will feature a <strong>2.4” ILI9341 TFT screen</strong> for facial expressions and gameplay, along with a <strong>microphone/speaker module</strong> mounted above the display for speech interaction. A small <strong>camera</strong> module will enable basic environmental awareness or gesture detection.</p>
-<p>The BMO can operate in two modes:</p>
-<ul>
-  <li><strong>Autonomous Mode:</strong> where it can engage in simple conversations or respond to environmental cues.</li>
-  <li><strong>Controlled Mode:</strong> where it can be manually operated via a wireless controller using <strong>ESP-NOW</strong> communication to play simple games or move its expressions.</li>
-</ul>
+<p>The interactive BMO will feature a <strong>2.4” ILI9341 TFT screen</strong> for facial expressions and gameplay, along with a <strong>microphone and speaker module</strong> for voice interaction. A small <strong>camera</strong> module will allow for basic environmental awareness and potential gesture detection. BMO will operate in two primary modes: an <strong>Autonomous Mode</strong> where it can respond to users and surroundings, and a <strong>Controlled Mode</strong> where a wireless controller using <strong>ESP-NOW</strong> communication can manually trigger actions or gameplay.</p>
 <img src="HTMAA/final_project/media/bmo_overview_sketch.jpg" alt="Overall BMO design concept sketch">
-<p>The core idea is to demonstrate how embedded devices can act as expressive companions, blurring the line between playful robotics and intelligent interaction.</p>
+<p>The goal is to blur the line between playful robotics and emotional AI — creating a device that’s both an expressive companion and an interactive entertainment system.</p>
 <!-- layout: one-column -->
 <h2>Electronics and PCB Design</h2>
-<p>The system is powered by a dual microcontroller setup: an <strong>ESP32-S3</strong> and an <strong>RP2040</strong>. The ESP32-S3 handles communication (via ESP-NOW) and connectivity, while the RP2040 is responsible for computationally intensive tasks such as sensor processing, display rendering, and coordinating audio input/output.</p>
-<p>The PCB design focuses on compactness and modularity — featuring connectors for the ILI9341 display, mic/speaker combo, and camera, as well as dedicated UART and I2C channels between the two microcontrollers.</p>
+<p>BMO is powered by a dual microcontroller setup: an <strong>ESP32-S3</strong> and an <strong>RP2040</strong>. The ESP32-S3 handles wireless communication and high-level control, while the RP2040 manages sensor data, display rendering, and audio coordination. This division allows each microcontroller to specialize in tasks suited to its strengths — keeping the system efficient and responsive.</p>
+<p>The PCB was designed for compactness and modularity, featuring connectors for the display, microphone/speaker combo, and camera, along with dedicated UART and I2C channels between the two processors. This layout ensures that components can be easily swapped or upgraded during development.</p>
 <!-- layout: two-column -->
 <img src="HTMAA/week9/media/schematic.jpg">
 <img src="HTMAA/week9/media/soldered_board.jpg">
 <!-- layout: one-column -->
 <h2>CAD and Mechanical Design</h2>
-<p>For the mechanical housing, I’m recreating BMO’s iconic boxy shape in <strong>Fusion 360</strong>. The enclosure will be 3D printed with openings for the display, buttons, and speaker, maintaining the playful proportions of the original character while fitting the internal electronics securely.</p>
-<img src="HTMAA/final_project/media/bmo_cad_front.jpg" alt="CAD front view of BMO">
-<img src="HTMAA/final_project/media/bmo_cad_exploded.jpg" alt="Exploded view of BMO housing">
-<p>Each face of the body will be designed for modular assembly — the front face will hold the screen, camera, and sensors; the back panel will provide access to power and programming ports. The arms and buttons will be flexible or detachable to make the design portable and repair-friendly.</p>
+<p>BMO’s body is modeled in <strong>Fusion 360</strong> to match its recognizable boxy form while housing the electronics securely. The enclosure will be 3D printed, with cutouts for the display, buttons, and speaker to maintain the proportions and charm of the original character. Each face of the body is modular: the front houses the screen, camera, and sensors, while the back provides access to power and programming ports. Arms and buttons will be detachable to make the design portable and repair-friendly.</p>
+<img src="HTMAA/final_project/media/bmo_top.jpg">
+<img src="HTMAA/final_project/media/bmo_side.jpg">
 <!-- layout: one-column -->
 <h2>AI and Interaction</h2>
-<p>The expressive behavior will be powered by lightweight AI running on-device. Due to the limited processing power of the RP2040 and ESP32-S3, my goal is to experiment with <strong>edge AI strategies</strong> — such as quantized models or external processing via a connected computer or mobile device.</p>
-<p>Some possible approaches include:</p>
-<ul>
-  <li>Running a <strong>tinyML emotion model</strong> (for example, voice tone classification) on the ESP32-S3 using TensorFlow Lite Micro.</li>
-  <li>Using the RP2040 as a <strong>sensor and actuator hub</strong>, forwarding data to an external device (like a laptop or Raspberry Pi) for higher-level inference.</li>
-  <li>Creating <strong>predefined emotional states</strong> (happy, sad, surprised, idle) that change based on sound, speech input, or button presses.</li>
-</ul>
+<p>BMO’s interactive behavior is driven by lightweight, on-device AI. Because both the RP2040 and ESP32-S3 have limited processing power, I plan to use <strong>edge AI strategies</strong> such as quantized models or external processing through a connected computer or mobile device. The ESP32-S3 may run a <strong>tinyML model</strong> for tasks like voice tone classification, while the RP2040 acts as a coordination hub for sensors and display updates.</p>
+<p>Each interaction will tie to a set of <strong>predefined emotional states</strong> such as happiness, surprise, or calm, which BMO expresses through changes in its facial animation, voice, or tone. These reactions may be triggered by sound input, button presses, or sensor data. The long-term goal is for BMO to react expressively to its environment — blinking, listening, and speaking in ways that feel spontaneous and lifelike.</p>
 <img src="HTMAA/final_project/media/nvidia_blue_emotion.webp" alt="Mockup of BMO emotional expressions on screen">
-<p>The long-term goal is for BMO to respond expressively — blinking, reacting to voices, and “talking back” in a way that feels personal. Even small details, like pixel-eye movements or subtle screen animations, will contribute to the illusion of life.</p>
+<!-- layout: one-column -->
+<h2>Display and Emotional Expression</h2>
+<p>The <strong>2.4” ILI9341 TFT display</strong> serves as BMO’s face — the center of its personality and emotion. Instead of mechanical movement, all expressiveness is achieved through screen animation. The eyes, mouth, and background color shift dynamically to convey mood: bright and energetic when happy, muted and slow when sad, or wide-eyed and alert when surprised. Small idle animations, like blinking or subtle eye tracking, give a sense of life even when BMO is still.</p>
+<p>These expressions are rendered using animation routines optimized for the <strong>RP2040’s PIO and DMA system</strong>, allowing smooth visual updates without blocking other tasks. Each visual state corresponds to internal emotional data or user input — for instance, responding to sound amplitude, button presses, or detected voice patterns. The result is an emotionally responsive interface that feels organic rather than scripted.</p>
+<!-- layout: two-column -->
+<img src="HTMAA/final_project/media/bmo_smile.jpg" alt="Mockup of BMO emotional states on TFT display">
+<img src="HTMAA/final_project/media/sad_bmo.jpg" alt="Mockup of BMO emotional states on TFT display">
+<!-- layout: one-column -->
+<p>Beyond emotion, the display also doubles as a platform for play. I plan to integrate the <strong>games developed during my embedded programming week</strong>, including the original <em>Snake</em> and an updated <em>Asteroids</em> clone. These games will run directly on the RP2040 and can be accessed through BMO’s buttons or via the wireless controller. This merges functionality and personality — transforming BMO from a passive companion into an interactive console and expressive AI device.</p>
+<!-- layout: one-column -->
+<h2>Speech Output and Audio Processing</h2>
+<p>Giving BMO a voice is one of the most technically challenging goals. The <strong>RP2040</strong> handles audio playback through a speaker, while a <strong>digital microphone</strong> captures voice input. Since the RP2040 lacks a native I2S peripheral, the <strong>PIO (Programmable I/O)</strong> subsystem emulates I2S communication to transmit and receive audio data. This setup enables real-time playback and recording through efficient DMA streaming.</p>
+<p>Speech output will rely on pre-generated audio clips — stored on external flash or an SD card — that can be triggered dynamically during interaction. The RP2040 streams this data to an <strong>I2S amplifier or DAC</strong>, ensuring stable audio playback even during display updates. For more advanced interactions, I plan to offload text-to-speech generation to the <strong>ESP32-S3</strong> or an external computer, which can process responses and forward them to the RP2040. This hybrid system allows for high-quality, expressive voice output without overloading the microcontroller.</p>
+<img src="HTMAA/final_project/media/audio_flow_diagram.jpg" alt="Diagram of audio input/output process for RP2040">
+<p>The microphone input follows a similar path in reverse, converting audio into digital samples that can either be analyzed locally for volume and emotion detection or sent to the ESP32-S3 for further processing. The long-term vision is to synchronize speech tone and screen expression — allowing BMO to smile, react, or blink in rhythm with its voice and the user’s tone.</p>
+<!-- layout: one-column -->
+<h2>Integration and Emotional Loop</h2>
+<p>All systems connect through a unified emotional loop. The microphone detects user input, the RP2040 interprets or transmits it, the display responds visually, and the speaker produces voice or sound effects. Each action feeds into the next, creating a continuous sense of awareness and feedback. Together, these systems give BMO a personality that feels responsive and alive — an expressive, embedded companion that merges play, emotion, and interaction.</p>
+<img src="HTMAA/final_project/media/bmo_emotional_loop.jpg" alt="Diagram of emotional feedback loop for BMO">
 <!-- layout: one-column -->
 <h2>Next Steps</h2>
-<p>Upcoming work includes finalizing the PCB routing, printing the first prototype enclosure, and implementing a communication demo between the controller and BMO using ESP-NOW. I also plan to benchmark simple neural network models on the ESP32-S3 to see how far embedded inference can go.</p>
+<p>The next stage of development focuses on finalizing PCB routing, assembling the 3D printed housing, and completing a working demo of communication between the controller and BMO using ESP-NOW. I also plan to benchmark small neural network models on the ESP32-S3, integrate the Snake and Asteroids games, and begin testing synchronized emotion and audio playback. These steps will bring BMO closer to functioning as a fully interactive, emotionally expressive robot.</p>
 <img src="HTMAA/final_project/media/bmo_progress.jpg" alt="BMO development progress photo">
