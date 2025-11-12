@@ -187,17 +187,10 @@
         {
             "directories": {
                     "media": [
-                        "first_attempt.jpg",
-                        "milling_board.jpg",
-                        "milling_software.jpg",
-                        "pcb_layout.jpg",
-                        "schematic.jpg"
+
                     ],
                     "project_files": [
-                        "output_devices.kicad_sch",
-                        "output_devices.kicad_pcb",
-                        "output_devices-F_Cu.gbr",
-                        "output_devices-Edge_Cuts.gbr"
+
                     ]
                 }
         },
@@ -212,9 +205,17 @@
         {
             "directories": {
                     "media": [
+                        "first_attempt.jpg",
+                        "milling_board.jpg",
+                        "milling_software.jpg",
+                        "pcb_layout.jpg",
+                        "schematic.jpg"
                     ],
                     "project_files": [
-
+                        "output_devices.kicad_sch",
+                        "output_devices.kicad_pcb",
+                        "output_devices-F_Cu.gbr",
+                        "output_devices-Edge_Cuts.gbr"
                     ]
                 }
         },
