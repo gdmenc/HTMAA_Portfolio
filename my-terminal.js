@@ -80,7 +80,7 @@ function updateDirectoriesAndFiles(target_directory) {
             globalThis.project_files = directories_mapping[target_directory][1]['project_files'];
             globalThis.sub_directories_dict = directories_mapping[target_directory][0]['directories'];
             // console.log(globalThis.sub_directories_dict)
-            if (target_directory.includes('week')) {
+            if ((target_directory.includes('week')) || (target_directory.includes('final_project'))) {
                 globalThis.directories = Object.keys(globalThis.sub_directories_dict);
             }
             else {
