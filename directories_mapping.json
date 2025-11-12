@@ -229,9 +229,13 @@
         {
             "directories": {
                     "media": [
+                        
                     ],
                     "project_files": [
-
+                        "back_half_snorlax.step",
+                        "front_half_snorlax.step",
+                        "Guillermo_snorlax.tap",
+                        "mold_box.step"
                     ]
                 }
         },
