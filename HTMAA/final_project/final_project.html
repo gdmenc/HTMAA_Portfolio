@@ -19,8 +19,8 @@
 <p>The system is powered by a dual microcontroller setup: an <strong>ESP32-S3</strong> and an <strong>RP2040</strong>. The ESP32-S3 handles communication (via ESP-NOW) and connectivity, while the RP2040 is responsible for computationally intensive tasks such as sensor processing, display rendering, and coordinating audio input/output.</p>
 <p>The PCB design focuses on compactness and modularity — featuring connectors for the ILI9341 display, mic/speaker combo, and camera, as well as dedicated UART and I2C channels between the two microcontrollers.</p>
 <!-- layout: two-column -->
+<img src="HTMAA/week9/media/schematic.jpg">
 <img src="HTMAA/week9/media/soldered_board.jpg">
-<img src="HTMAA/final_project/media/bmo_pcb_render.jpg" alt="3D render of BMO PCB">
 <!-- layout: one-column -->
 <h2>CAD and Mechanical Design</h2>
 <p>For the mechanical housing, I’m recreating BMO’s iconic boxy shape in <strong>Fusion 360</strong>. The enclosure will be 3D printed with openings for the display, buttons, and speaker, maintaining the playful proportions of the original character while fitting the internal electronics securely.</p>
@@ -36,7 +36,7 @@
   <li>Using the RP2040 as a <strong>sensor and actuator hub</strong>, forwarding data to an external device (like a laptop or Raspberry Pi) for higher-level inference.</li>
   <li>Creating <strong>predefined emotional states</strong> (happy, sad, surprised, idle) that change based on sound, speech input, or button presses.</li>
 </ul>
-<img src="HTMAA/final_project/media/bmo_emotion_mockup.jpg" alt="Mockup of BMO emotional expressions on screen">
+<img src="HTMAA/final_project/media/nvidia_blue_emotion.webp" alt="Mockup of BMO emotional expressions on screen">
 <p>The long-term goal is for BMO to respond expressively — blinking, reacting to voices, and “talking back” in a way that feels personal. Even small details, like pixel-eye movements or subtle screen animations, will contribute to the illusion of life.</p>
 <!-- layout: one-column -->
 <h2>Next Steps</h2>
