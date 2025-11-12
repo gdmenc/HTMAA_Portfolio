@@ -230,13 +230,24 @@
         {
             "directories": {
                     "media": [
-                        
+                        "face_and_keychain_cuts.jpg",
+                        "face_and_keychain_design.jpg",
+                        "final_wax_mold.jpg",
+                        "front_half_cut_snorlax.jpg",
+                        "original_snorlax.jpg",
+                        "quarter_cuts.jpg",
+                        "reduced_and_body_snorlax.jpg",
+                        "slicing_plane.jpg",
+                        "snorlax_full_body.jpg",
+                        "snorlax_keychain.jpg",
+                        "snorlax_mold_design.jpg"
                     ],
                     "project_files": [
                         "back_half_snorlax.step",
                         "front_half_snorlax.step",
                         "Guillermo_snorlax.tap",
-                        "mold_box.step"
+                        "mold_box.step",
+                        "snorlax_3d_print.step"
                     ]
                 }
         },
