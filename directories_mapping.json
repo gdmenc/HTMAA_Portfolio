@@ -313,9 +313,18 @@
         {
             "directories": {
                     "media": [
+                        "angry_bmo.jpg",
+                        "bmo_ref_image.jpg",
+                        "bmo_shocked.jpg",
+                        "bmo_side.jpg",
+                        "bmo_smile.jpg",
+                        "bmo_top.jpg",
+                        "nvidia_blue_emotion.webp",
+                        "nvidia_blue.jpg",
+                        "sad_bmo.jpg"
                     ],
                     "project_files": [
-
+                        
                     ]
                 }
         },
