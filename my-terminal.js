@@ -204,9 +204,9 @@ const commands = {
             this.echo(ls_output());
         }
         else if (directories.includes(dir)) {
-            updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
+            // updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
             this.echo(ls_output(dir));
-            updateDirectoriesAndFiles(currentDirectory);
+            // updateDirectoriesAndFiles(currentDirectory);
         }
         else {
             this.echo(`ls: ${dir}: No such file or directory`);

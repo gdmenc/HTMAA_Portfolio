@@ -32,26 +32,27 @@ const asciiBanner = [
 ];
 const schedule = [
     "Schedule for the semester:",
-    "   week1: project management and computer-controlled cutting",
-    "   week2: embedded programming",
-    "   week3: 3D scanning and printing",
-    "   week4: electronics design",
-    "   week5: electronics production",
-    "   week6: computer-controlled machining",
-    "   week7: input devices",
-    "   week8: output devices",
-    "   week9: molding and casting",
-    "   week10: mechanical, machine design; midterm review",
-    "   week11: networking and communications",
-    "   week12: interface and application programming",
-    "   week13: wildcard week"
+    "   week1: Final Project Idea Modeling",
+    "   week2: Website Design and Parametric Construction Kit",
+    "   week3: Embedded Program",
+    "   week4: Additive Design (3D Printed) and 3D Scanning",
+    "   week5: Microcontroller PCB Design",
+    "   week6: PCB Manufacturing",
+    "   week7: Computer-Controlled Machining",
+    "   week8: Input Devices PCB",
+    "   week9: Output Devices PCB",
+    "   week10: Molding and Casting",
+    "   week11: Mechanical Machine Design",
+    "   week12: Networking and Communication",
+    "   week13: Interface and Application Programming",
+    "   week14: Wildcard Week",
 ]
 
 // initialize global variables
 globalThis.currentDirectory = '~/home/HTMAA';
 globalThis.contentPath = 'HTMAA';
-globalThis.directories = ['week1', 'week2', 'week3', 'week4', 'week5', 'week6', 'week7', 'week8', 'week9', 'week10', 'week11', 'final_project'];
-globalThis.project_files = ['about.html'];
+globalThis.directories = ['week1', 'week2', 'week3', 'week4', 'week5', 'week6', 'week7', 'week8', 'week9', 'week10', 'week11', 'week12', 'week13', 'week14', 'final_project'];
+globalThis.project_files = ['about_me.html'];
 globalThis.sub_directories_dict = null;
 
 function getDirectories() {
@@ -67,16 +68,19 @@ function updateDirectoriesAndFiles(target_directory) {
     getDirectories().then(directories_mapping => {
         if (target_directory.includes('media')) {
             globalThis.project_files = sub_directories_dict['media'];
+            // console.log(sub_directories_dict['media'])
             globalThis.directories = []
         }
         if (target_directory.includes('project_files')) {
             globalThis.project_files = sub_directories_dict['project_files'];
+            // console.log(sub_directories_dict['project_files'])
             globalThis.directories = []
         }
         if (target_directory in directories_mapping) {
             globalThis.project_files = directories_mapping[target_directory][1]['project_files'];
             globalThis.sub_directories_dict = directories_mapping[target_directory][0]['directories'];
-            if (target_directory.includes('week')) {
+            // console.log(globalThis.sub_directories_dict)
+            if ((target_directory.includes('week')) || (target_directory.includes('final_project'))) {
                 globalThis.directories = Object.keys(globalThis.sub_directories_dict);
             }
             else {
@@ -88,8 +92,14 @@ function updateDirectoriesAndFiles(target_directory) {
 
 function ls_output() {
     output = [];
+    // console.log(globalThis.project_files)
+    // console.log(globalThis.directories)
     globalThis.project_files.forEach(function(file, index) {
-        output.push(file);
+        if (file.includes("jpg")) {
+            output.push(`[[;#75507b;]${file}]`);
+        } else {
+            output.push(file);
+        }
     })
     globalThis.directories.forEach(function(directory, index) {
         if (typeof directory === "object") {
@@ -180,12 +190,13 @@ const commands = {
     // help command to display all possible commands and short summary of what they do
     help() {
         this.echo('Available commands:');
-        this.echo('  ls                 - List directory contents');
-        this.echo('  w3m <html file>    - Load webpage from local file')
-        this.echo('  wget <file>        - Download file')
-        this.echo('  cat <file>         - Display file contents');
-        this.echo('  clear              - Clear terminal');
-        this.echo('  help               - Show this help message');
+        this.echo('  ls                      - List directory contents');
+        this.echo('  w3m <html file>         - Load webpage from local file');
+        this.echo('  wget <file>             - Download file');
+        this.echo('  node <action> <file>    - Run JavaScript File');
+        this.echo('  cat <file>              - Display file contents');
+        this.echo('  clear                   - Clear terminal');
+        this.echo('  help                    - Show this help message');
     },
     // ls to display all the files in the current directory
     ls(dir) { 
@@ -193,9 +204,9 @@ const commands = {
             this.echo(ls_output());
         }
         else if (directories.includes(dir)) {
-            updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
+            // updateDirectoriesAndFiles(`${currentDirectory}/${dir}`);
             this.echo(ls_output(dir));
-            updateDirectoriesAndFiles(currentDirectory);
+            // updateDirectoriesAndFiles(currentDirectory);
         }
         else {
             this.echo(`ls: ${dir}: No such file or directory`);
@@ -328,6 +339,31 @@ const commands = {
                 })
         }
     },
+    // node to run files (like 3D visualization, in web games)
+    node(action, filename) {
+        if (!action) {
+            this.echo('node: try \'node --help\' for more information')
+        }
+        else if (action == '--help') {
+            this.echo()
+        }
+        if (!filename) {
+            this.echo('node: missing filename');
+            return;
+        }
+        if (!project_files.includes(filename)) {
+            this.echo(`cat: ${filename}: No such file or directory`); return;
+        }
+        if (project_files.includes(filename)) {
+            fetch(`${contentPath}/${filename}`) 
+                .then(res => { if (!res.ok) throw new Error ('File not found'); 
+                    return res.text();
+                })
+                .then(file => {
+                    this.echo(file)
+                })
+        }
+    },
 }
 
 const term = $('body').terminal(commands, {
@@ -362,5 +398,5 @@ term.on('keydown', function(e){
 term.echo(asciiBanner);
 term.echo('Welcome to Guillermo\'s How to Make (almost) Anything website!');
 term.echo(schedule);
-term.echo('Enter "help" or "w3m about.html" to start.');
+term.echo('Enter "help" or "w3m about_me.html" to start.');
 term.echo('');

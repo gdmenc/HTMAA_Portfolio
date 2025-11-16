@@ -1,64 +1,75 @@
 <!-- layout: one-column -->
-<h1>Electronics Design & Programming</h1>
-<p>Snake Game on RP2040 Board</p>
+<h1>Computer-Controlled Cutting</h1>
+<p>Vinyl Record Player Design Project</p>
 
 <!-- layout: one-column -->
-<h2>Technical Notes</h2>
+<h2>Fabricated Results</h2>
 <p>
-  - <strong>Microcontroller:</strong> RP2040 (dual-core ARM Cortex-M0+) <br>
-  - <strong>Programming Environment:</strong> C/C++ with Arduino IDE <br>
-  - <strong>Libraries:</strong> Adafruit GFX / ST7735 driver for graphics, debounce logic for inputs <br>
-  - <strong>Game Loop:</strong> Single-threaded loop running on one core, leaving second RP2040 core available for potential multitasking <br>
+  After completing the parametric design, the vinyl record player was successfully cut using computer-controlled cutting methods. 
+  The following images show the functional moving parts and the complete assembled cutout.
+</p>
+
+<h3>Working Hinge Mechanism</h3>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/hinge1.jpg" alt="Hinge closed position">
+<p>Hinge Position 1 - Closed</p>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/hinge2.jpg" alt="Hinge open position">
+<p>Hinge Position 2 - Open</p>
+
+<h3>Swivel Joint Functionality</h3>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/swivel_1.jpg" alt="Swivel initial rotation">
+<p>Swivel Position 1 - Initial rotation</p>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/swivel2.jpg" alt="Swivel rotated position">
+<p>Swivel Position 2 - Rotated</p>
+
+<h3>Complete Assembly</h3>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/full_cutout.jpg" alt="Full vinyl record player assembly">
+<p>Full Cutout Assembly</p>
+
+<!-- layout: one-column -->
+<h2>Project Overview</h2>
+<p>
+  For this week's computer-controlled cutting assignment, I designed a parametric vinyl record player in Autodesk Fusion 360. 
+  The design demonstrates my understanding of parametric modeling, where dimensions and features can be easily modified through user-defined parameters.
+</p>
+<p>
+  This project showcases the power of parametric design - by defining key measurements as parameters, the entire model can be scaled 
+  and modified efficiently for different manufacturing requirements or design iterations.
+</p>
+<h2>Design Process & Documentation</h2>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/full_cad_parameters_list.jpg" alt="Fusion 360 Parameters">
+<p>Parameter List</p>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/corner_cad.jpg" alt="Corner joint sketch">
+<p>Corner Joint Detail</p>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/defining_cutouts_cad.jpg" alt="Cutout patterns">
+<p>Cutout Patterns</p>
+<!-- layout: two-column -->
+<img src="HTMAA/week1/media/full_cad.jpg" alt="Final CAD model">
+<p>Final CAD Model</p>
+
+<!-- layout: one-column -->
+<h2>Key Learning Outcomes</h2>
+<p>
+  - <strong>Parametric Design:</strong> Created a fully parametric model with user-defined parameters <br>
+  - <strong>Sketch Constraints:</strong> Applied geometric and dimensional constraints <br>
+  - <strong>Assembly Planning:</strong> Designed with manufacturing and assembly in mind <br>
+  - <strong>Design Documentation:</strong> Organized with clear parameter naming <br>
 </p>
 
 <!-- layout: one-column -->
-<h2>Board Selection</h2>
+<h2>Vinyl Cutter Project</h2>
 <p>
-  I chose the <strong>RP2040 microcontroller</strong> as the main board for programming my Snake game. As it was the only one available at the time.
-</p>
-
-<!-- layout: one-column -->
-<h2>Initial Programming</h2>
-<p>
-  My first step was to verify that the hardware connections were working properly. 
-  This process consisted of uploading Quentin's code:
-</p>
-<ul>
-  <li>The <strong>screen</strong>, to make sure graphics could be drawn and refreshed</li>
-  <li>The <strong>gamepad PCB sensing</strong>, to confirm that button inputs were being correctly registered</li>
-</ul>
-
-<!-- layout: two-column -->
-<img src="HTMAA/week2/media/initial_programming.jpg" alt="Initial programming test">
-<p>Testing screen output and gamepad sensing</p>
-
-<!-- layout: two-column -->
-<img src="HTMAA/week2/media/testing_sensing.jpg" alt="Testing sensing capability">
-<p>Verifying button sensing on the PCB</p>
-
-<!-- layout: one-column -->
-<h2>Hardware Failure</h2>
-<p>
-  While carrying the PCB loosely in my backpack, the display was stressed and eventually snapped off the board. 
-  The lift tore copper pads off the PCB, leaving the screen disconnected. 
+  Alongside the parametric record player, I also explored the use of the vinyl cutter.
 </p>
 
 <!-- layout: two-column -->
-<img src="HTMAA/week2/media/broken_screen.jpg" alt="Broken screen ripped off PCB">
-<p>The detached screen with lifted copper pads</p>
+<img src="HTMAA/week1/media/spacex-dragon-logo.png" alt="Vinyl cut SpaceX Dragon logo">
+<p>Vinyl Cutter Test - SpaceX Dragon Logo</p>
 
-<!-- layout: one-column -->
-<h2>Snake Gameplay</h2>
-
-<h3>Game States</h3>
-<!-- layout: two-column -->
-<img src="HTMAA/week2/media/game_start.jpg" alt="Snake game start screen">
-<p>Snake game start screen</p>
-
-<!-- layout: two-column -->
-<img src="HTMAA/week2/media/paused_game.jpg" alt="Snake game paused state">
-<p>Paused game state</p>
-
-<!-- layout: two-column -->
-<img src="HTMAA/week2/media/game_end.jpg" alt="Snake game end screen">
-<p>Game over screen</p>
