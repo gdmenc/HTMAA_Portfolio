@@ -155,7 +155,7 @@ function renderSection(layout, content, termInstance) {
 
     if (layout === "two-column") {
         const paragraphs = [...temp.querySelectorAll('p')]
-            .map(p => `<p>${p.innerHTML}</p>`)
+            .map(p => `<p style="color: inherit; margin: 0.5em 0;">${p.innerHTML}</p>`)
             .join('');
 
         const imgElements = [...temp.querySelectorAll('img')];
@@ -171,8 +171,8 @@ function renderSection(layout, content, termInstance) {
         let layoutDiv;
         if (paragraphs) {
             layoutDiv = $(`
-                <div style="display:flex; gap:20px; align-items:flex-start; background:transparent;">
-                    <div style="flex:1; min-width:250px; background:transparent;">${paragraphs}</div>
+                <div style="display:flex; gap:20px; align-items:flex-start; background:transparent; color: inherit;">
+                    <div style="flex:1; min-width:250px; background:transparent; color: inherit;">${paragraphs}</div>
                     <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px; background:transparent;">
                         ${imgs.join('')}
                     </div>
@@ -442,6 +442,6 @@ term.on('keydown', function(e){
 // intialized state
 term.echo(asciiBanner);
 term.echo('Welcome to Guillermo\'s How to Make (almost) Anything website!');
-term.echo(schedule);
+schedule.forEach(line => term.echo(line));
 term.echo('Enter "help" or "w3m about_me.html" to start.');
 term.echo('');
