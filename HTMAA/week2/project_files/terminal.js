@@ -400,3 +400,4 @@ term.echo('Welcome to Guillermo\'s How to Make (almost) Anything website!');
 term.echo(schedule);
 term.echo('Enter "help" or "w3m about_me.html" to start.');
 term.echo('');
+

@@ -48,6 +48,25 @@ const schedule = [
     "   week14: Wildcard Week",
 ]
 
+// window.addEventListener("load", () => {
+//     const saved = localStorage.getItem("terminal_state");
+//     if (saved) {
+//         const state = JSON.parse(saved);
+
+//         // Restore terminal internal state
+//         globalThis.currentDirectory = state.currentDirectory;
+//         globalThis.contentPath = state.contentPath;
+//         globalThis.directories = state.directories;
+//         globalThis.project_files = state.project_files;
+//         globalThis.sub_directories_dict = state.sub_directories_dict;
+
+//         // Restore command history
+//         setTimeout(() => {
+//             state.history.forEach(line => term.history().append(line));
+//         }, 200);
+//     }
+// });
+
 // initialize global variables
 globalThis.currentDirectory = '~/home/HTMAA';
 globalThis.contentPath = 'HTMAA';
@@ -143,6 +162,8 @@ function renderSection(layout, content, termInstance) {
         const imgs = imgElements.map(img =>
             `<img src="${img.getAttribute('src')}" style="max-width:400px; border-radius:12px; margin:5px 0;">`
         );
+        const videoElements = [...temp.querySelectorAll('video')];
+        console.log(videoElements);
 
         let layoutDiv;
 
@@ -155,14 +176,22 @@ function renderSection(layout, content, termInstance) {
                     </div>
                 </div>
             `);
-        } else {
+        }
+        else if (node.tagName === 'VIDEO') {
+            const video = $('<video>', {
+                src: node.getAttribute('src'),
+                controls: true,
+                style: 'max-width:600px; display:block; margin:10px 0; border-radius:12px;'
+            });
+            termInstance.echo(video);
+        }
+        else {
             layoutDiv = $(`
                 <div style="display:flex; flex-direction:row; gap:10px;">
                     ${imgs.join('')}
                 </div>
             `);
         }
-
         termInstance.echo(layoutDiv);
     } else {
         [...temp.childNodes].forEach(node => {
@@ -177,7 +206,15 @@ function renderSection(layout, content, termInstance) {
                     style: 'max-width:600px;display:block;margin:5px 0;border-radius:12px;'
                 });
                 termInstance.echo(img);
-            } else {
+            } else if (node.tagName === 'VIDEO') {
+            const video = $('<video>', {
+                src: node.getAttribute('src'),
+                controls: true,
+                style: 'max-width:600px; display:block; margin:10px 0; border-radius:12px;'
+            });
+            termInstance.echo(video);
+            } 
+            else {
                 termInstance.echo(node.outerHTML || node.textContent);
             }
         });
@@ -243,6 +280,18 @@ const commands = {
             this.echo(`w3m: ${filename}: No such file`)
             return;
         }
+
+        // const termState = {
+        //     history: this.history().data(),
+        //     currentDirectory,
+        //     contentPath,
+        //     directories,
+        //     project_files,
+        //     sub_directories_dict
+        // };
+
+        // localStorage.setItem("terminal_state", JSON.stringify(termState));
+
         // special cases of offsite loading
         if (filename.includes('group')) {
             console.log('Query group site');
@@ -252,7 +301,9 @@ const commands = {
             console.log('ChatGPT logs');
             return;
         }
+
         const fileUrl = `${contentPath}/${filename}`;
+        // window.location.href = fileUrl;
         fetch(fileUrl)
             .then(res => { if (!res.ok) throw new Error('File not found'); return res.text(); })
             .then(html => {

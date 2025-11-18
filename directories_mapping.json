@@ -42,7 +42,7 @@
         },
         {
             "project_files": [
-                "week1.html"
+                "week1.js"
             ]
         }
     ],
@@ -97,16 +97,12 @@
         {
             "directories": {
                     "media": [
-                        "final_body.jpg",
-                        "final_shell.jpg",
-                        "full_shot_front.jpg",
-                        "full_shot_side.jpg",
-                        "guilty_spark.jpg",
-                        "initial_outer_shell.jpg",
-                        "initial_sphere.jpg"
+                        "design_timelapse.mov",
+                        "guilty_spark_back.jpg",
+                        "guilty_spark.jpg"
                     ],
                     "project_files": [
-
+                        "guilty_spark.step"
                     ]
                 }
         },
