@@ -1,0 +1,64 @@
+<h1>Output Devices</h1>
+
+<p>
+For this week, my main goal was to build a reactive audio sphere — something small and enclosed that could play sound while also visually responding to it in real time. I liked the idea of having a single object that felt alive, pulsing and shifting based on whatever audio it was producing. To make that happen, I needed two output devices working together smoothly: an ILI9341 TFT screen for the visuals and a MAX98357A amplifier for the audio. Both of these were driven by the Seeed Studio XIAO ESP32-C3, which ended up handling the entire project surprisingly well.
+</p>
+
+<!-- layout: one-column -->
+<p>
+Before I could get started on the programming, I had to design a small PCB that would keep everything compact enough to fit inside the sphere. The schematic and the board layout helped me plan the connections for the ESP32-C3, the amplifier, the display pins, and power routing. Keeping the board tightly organized was important because I didn’t want a nest of wires floating around inside the enclosure. Below are the schematic and the 2D layout I used as the basis for milling.
+</p>
+
+<img src="HTMAA/week9/media/schematic.jpg">
+<img src="HTMAA/week9/media/pcb_layout.jpg">
+
+<p>
+The 3D view ended up being really helpful too. It gave me a chance to confirm that the headers were facing the right direction and that I wasn’t accidentally placing components too close together. It’s always easier to catch mistakes here than after milling a board, so I rely on this view a lot.
+</p>
+
+<img src="HTMAA/week9/media/3d_viewer.jpg">
+
+<!-- layout: two-column -->
+<p>
+Once I was happy with the design, I moved into the milling software. I exported the traces and outline files from KiCad and loaded them into the Bantam Tools software. After checking the cut depth and leveling the end mill, the copper traces came out cleaner than I expected. Milling always feels like the first real moment when the project becomes tangible, and this one went pretty smoothly.
+</p>
+
+<img src="HTMAA/week9/media/milling_software.jpg">
+<img src="HTMAA/week9/media/milling_board.jpg">
+
+<!-- layout: one-column -->
+<p>
+My first soldering attempt wasn’t perfect. A couple of the joints on the MAX98357A were messy, and I managed to bridge a power pin that took longer than I’d like to admit to spot. I could technically fix it, but since this board was going into an enclosed project, I wanted it to be as clean as possible. I treated this first attempt as practice and used it to double-check my footprints.
+</p>
+
+<img src="HTMAA/week9/media/first_attempt.jpg">
+
+<p>
+<!-- layout: two-column -->
+
+The final board turned out much better. The pads were cleaner, the joints were stronger, and everything fit together the way it was supposed to. Once the board was finished, I tested continuity on every connection and finally began loading code through PlatformIO. Seeing everything power on without any issues was genuinely satisfying—it felt like the hardware side of the project was finally locked in.
+</p>
+
+<img src="HTMAA/week9/media/final_board.jpg">
+<img src="HTMAA/week9/media/soldered_board.jpg">
+
+<!-- layout: one-column -->
+<p>
+With the hardware ready, I shifted into the software side. Since I was using PlatformIO with the ESP32-C3, the code was written in C/C++ using the Arduino framework. The ESP32 handled two things at the same time: sending graphics to the ILI9341 display over SPI, and sending digital audio to the MAX98357A amplifier over I2S. The interesting part was that both of these protocols run continuously, but in very different ways. SPI pushes short bursts of data to the screen whenever it needs to update, while I2S streams audio constantly at a steady rate. I had to structure the code so neither one blocked the other.
+</p>
+
+<p>
+The display side was fairly straightforward. The ILI9341 library initializes the screen using the SPI pins from the XIAO ESP32-C3. Once the screen was running, I created a simple “sphere” drawing function that just renders a filled circle. The idea was to change the size, brightness, or color of the sphere depending on the loudness of the audio being played. Even though this sounds complicated, what I was really doing was just updating a couple of variables and redrawing the circle each frame.
+</p>
+
+<p>
+For the audio, the MAX98357A receives a digital stream from the ESP32 over I2S. I didn’t need a microphone input for this project because the goal was for the sphere to react to audio it was already playing. That meant I could estimate the volume directly from the samples being sent to the amplifier. Instead of running a full FFT — which is doable but heavier than necessary — I used a lightweight amplitude measurement by looking at the peaks in the outgoing samples. This gave me just enough information to determine when the audio was quiet versus when it spiked.
+</p>
+
+<p>
+The final loop of the program became a nice feedback cycle: the ESP32 sends out a small buffer of audio samples, measures how strong those samples are, and then updates the sphere’s appearance on the screen based on that measurement. When the audio is soft, the sphere shrinks slightly or becomes dim. When the audio gets louder, the sphere grows and pulses. It gives the whole object a sense of breathing or reacting, which was exactly what I wanted.
+</p>
+
+<p>
+Once everything was put together—display, amplifier, the custom PCB, and the code—the sphere behaved exactly the way I imagined. It played audio with enough volume to feel present, and the screen reacted in a surprisingly lifelike way. This week was one of the more satisfying combinations of electronics, fabrication, and code, and it tied together multiple skills from earlier weeks.
+</p>
