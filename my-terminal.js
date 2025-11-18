@@ -201,12 +201,13 @@ function renderSection(layout, content, termInstance) {
                 });
                 termInstance.echo(img);
             } else if (node.tagName === 'VIDEO') {
-            const video = $('<video>', {
-                src: node.getAttribute('src'),
-                controls: true,
-                style: 'max-width:600px; display:block; margin:10px 0; border-radius:12px;'
-            });
-            termInstance.echo(video);
+                console.log(node.getAttribute('src'))
+                const video = $('<video>', {
+                    src: node.getAttribute('src'),
+                    controls: true,
+                    style: 'max-width:600px; display:block; margin:10px 0; border-radius:12px;'
+                });
+                termInstance.echo(video);
             } 
             else {
                 termInstance.echo(node.outerHTML || node.textContent);
