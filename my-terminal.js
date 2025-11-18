@@ -163,7 +163,10 @@ function renderSection(layout, content, termInstance) {
             `<img src="${img.getAttribute('src')}" style="max-width:400px; border-radius:12px; margin:5px 0;">`
         );
         const videoElements = [...temp.querySelectorAll('video')];
-        console.log(videoElements);
+        const videos = videoElements.map(video =>
+            `<video src="${video.getAttribute('src')}" controls
+                style="max-width:400px; border-radius:12px; margin:5px 0;"></video>`
+        );
 
         let layoutDiv;
 
