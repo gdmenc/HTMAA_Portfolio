@@ -177,14 +177,6 @@ function renderSection(layout, content, termInstance) {
                 </div>
             `);
         }
-        else if (node.tagName === 'VIDEO') {
-            const video = $('<video>', {
-                src: node.getAttribute('src'),
-                controls: true,
-                style: 'max-width:600px; display:block; margin:10px 0; border-radius:12px;'
-            });
-            termInstance.echo(video);
-        }
         else {
             layoutDiv = $(`
                 <div style="display:flex; flex-direction:row; gap:10px;">
