@@ -171,9 +171,9 @@ function renderSection(layout, content, termInstance) {
         let layoutDiv;
         if (paragraphs) {
             layoutDiv = $(`
-                <div style="display:flex; gap:20px; align-items:flex-start;">
-                    <div style="flex:1; min-width:250px;">${paragraphs}</div>
-                    <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; gap:20px; align-items:flex-start; background:transparent;">
+                    <div style="flex:1; min-width:250px; background:transparent;">${paragraphs}</div>
+                    <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px; background:transparent;">
                         ${imgs.join('')}
                     </div>
                 </div>
@@ -181,7 +181,7 @@ function renderSection(layout, content, termInstance) {
         }
         else {
             layoutDiv = $(`
-                <div style="display:flex; flex-direction:row; gap:10px;">
+                <div style="display:flex; flex-direction:row; gap:10px; background:transparent;">
                     ${imgs.join('')}
                 </div>
             `);
