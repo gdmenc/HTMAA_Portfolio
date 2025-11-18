@@ -169,7 +169,6 @@ function renderSection(layout, content, termInstance) {
         );
 
         let layoutDiv;
-
         if (paragraphs) {
             layoutDiv = $(`
                 <div style="display:flex; gap:20px; align-items:flex-start;">
