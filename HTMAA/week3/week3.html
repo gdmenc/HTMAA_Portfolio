@@ -1,0 +1,67 @@
+<!-- layout: one-column -->
+<h1>Electronics Soldering & Embedded Programming</h1>
+<p>Snake Game on RP2040 Board</p>
+
+<!-- layout: one-column -->
+<h2>Technical Notes</h2>
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/rp2040_pinout.jpg">
+<p> For this week, I worked with the RP2040, a dual-core ARM Cortex-M0+ microcontroller.  I programmed everything in C and C++ using the Arduino IDE since it gave me a fast way to interface with the screen and the inputs.  The graphics ran through the Adafruit GFX library paired with the ST7735 driver, and the button inputs used simple debounce logic so the controls wouldn’t feel jittery.  The entire game loop ran on one core while the second RP2040 core remained unused for now.
+</p>
+
+<!-- layout: one-column -->
+<h2>Board Selection</h2>
+<p> I used the RP2040 microcontroller as the base for building my Snake game. Its speed, GPIO flexibility, and compatibility with lightweight graphics libraries made it a good fit for a small game running on embedded hardware.</p>
+
+<!-- layout: one-column -->
+<h2>Initial Programming</h2>
+<p> I started by uploading Quentin’s example program to confirm that the hardware connections were stable. The first test focused on the screen to make sure it could draw shapes and refresh cleanly without tearing or flicker. After that, I verified the gamepad PCB by checking if the directional inputs were being detected reliably. These initial checks helped me understand how the display and buttons behaved before writing any game logic.
+</p>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/initial_programming.jpg">
+<p>Testing screen output and button sensing using the example code.</p>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/testing_sensing.jpg">
+<p>Verifying that the button inputs were being read correctly from the gamepad PCB.</p>
+
+<!-- layout: one-column -->
+<h2>Hardware Failure</h2>
+<p>
+At one point, I carried the board loosely in my backpack, and the display ended up getting crushed. 
+The force was strong enough that the screen snapped off and lifted several copper pads with it. 
+Once those pads tore away, the display could no longer be reattached cleanly, leaving me with a damaged board that had to be sidelined.
+</p>
+
+<!-- layout: one-column -->
+<img src="HTMAA/week3/media/broken_screen.jpg">
+<p>The display after it snapped off, with the lifted copper pads clearly visible.</p>
+
+<!-- layout: one-column -->
+<h2>Snake Gameplay</h2>
+<p>
+After confirming all the hardware behaved as expected, I began building the Snake game itself. 
+Even though Snake is simple, running it on a small embedded screen changes the way you think about timing and rendering. 
+I had to redraw the snake frame by frame while keeping the refresh rate smooth enough to feel playable. 
+The directional buttons controlled the snake’s movement on a grid, and the screen’s limited resolution meant I needed to choose cell sizes that kept the game fun without overwhelming the microcontroller with draw calls.
+</p>
+<p>
+I kept the visuals minimal: a solid block for the snake, a small square for the food, and simple transitions for the start, pause, and end screens. 
+The game loop handled movement, collisions, input checks, and display updates all in one continuous cycle. 
+Despite the constraints, it was surprisingly satisfying to see the snake move fluidly on such a small embedded display.
+</p>
+
+<h3>Game States</h3>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/game_start.jpg">
+<p>The starting screen for the Snake game, waiting for the first input.</p>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/paused_game.jpg">
+<p>The paused state, which was helpful during debugging to freeze the game mid-frame.</p>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week3/media/game_end.jpg">
+<p>The game-over screen displayed when the snake collides with a wall or itself.</p>
