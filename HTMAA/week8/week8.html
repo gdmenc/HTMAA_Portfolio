@@ -1,0 +1,274 @@
+<!-- layout: one-column -->
+<h1>Input Devices</h1>
+
+<p>
+This week I worked on building an integrated input system using the XIAO ESP32-S3. I’m using
+the official camera module that plugs directly into the S3 board, so there was no custom
+camera wiring—just a direct flex connector. The only external component I added was an
+MPU6050 IMU breakout, which I connected over I2C using the S3’s 3.3V, GND, SDA, and SCL
+pins. The schematic below reflects the current minimal setup: the S3, the IMU breakout, and
+a small row of pin sockets for future expansion.
+</p>
+
+<p>
+I originally started this project on the ESP32-C3, but it quickly became limiting for
+real-time camera processing. The S3’s dual-core processor and extra memory made an immediate
+difference, and the built-in camera connector meant I could focus on actual image processing
+instead of debugging wiring. Because of that switch, the schematic shown here is the latest
+version—the older C3 design is no longer relevant.
+</p>
+
+<!-- layout: two-column -->
+<img src="HTMAA/week8/media/esp32_s3_cam.jpg">
+<p>
+Here is the fully assembled board with the ESP32-S3 and camera attached. The MPU6050 is
+mounted separately but only requires four wires: 3.3V, GND, SDA, and SCL. Everything else is
+handled on-board by the S3 module.
+</p>
+
+<!-- layout: one-column -->
+<img src="HTMAA/week8/media/schematic.png">
+
+<!-- layout: two-column -->
+<img src="HTMAA/week8/media/milling_photo.jpg">
+<img src="HTMAA/week8/media/milled_pcb.jpg">
+
+<!-- layout: one-column -->
+<img src="HTMAA/week8/media/final_board.jpg">
+
+<p>
+For the software side, I wanted to process the camera feed directly on the ESP32-S3 and then
+serve it through a simple webpage. My goal was to split the frame in half: the left side
+converted to monochrome and the right side processed with a Sobel edge detector. The S3
+handles this surprisingly well, even while also initializing the IMU in the background.
+</p>
+
+<p>
+Below is the full code I used this week. It sets up the camera, configures WiFi, runs the
+image-processing loop, and serves the final frame at the webpage root.
+</p>
+
+<p>
+#include <WiFi.h>
+#include <esp_camera.h>
+#include <Wire.h>
+#include <MPU6050.h>
+
+//
+// ------- WiFi Settings --------
+//
+const char* ssid = "ESP32-CAM";
+const char* password = "12345678";
+
+//
+// ------- IMU Setup --------
+//
+MPU6050 imu;
+
+//
+// ------- Camera Pins for XIAO ESP32-S3 --------
+//   These are preset for the official camera module.
+//   (matches Seeed’s S3 camera pinout)
+//
+#define XCLK_GPIO_NUM 10
+#define PCLK_GPIO_NUM 11
+#define VSYNC_GPIO_NUM 48
+#define HREF_GPIO_NUM 47
+#define D0_GPIO_NUM 9
+#define D1_GPIO_NUM 8
+#define D2_GPIO_NUM 18
+#define D3_GPIO_NUM 17
+#define D4_GPIO_NUM 16
+#define D5_GPIO_NUM 15
+#define D6_GPIO_NUM 7
+#define D7_GPIO_NUM 6
+#define PWDN_GPIO_NUM -1
+#define RESET_GPIO_NUM -1
+#define SIOD_GPIO_NUM 4
+#define SIOC_GPIO_NUM 5
+
+WiFiServer server(80);
+
+//
+// Simple Sobel Edge Kernel
+//
+int sobel(int gx, int gy) {
+  int mag = abs(gx) + abs(gy);
+  if (mag > 255) mag = 255;
+  return mag;
+}
+
+//
+// Grayscale helper
+//
+inline uint8_t rgb2gray(uint8_t r, uint8_t g, uint8_t b) {
+  return (r * 30 + g * 59 + b * 11) / 100;
+}
+
+//
+// Camera Init
+//
+void startCamera() {
+  camera_config_t config;
+  config.ledc_channel = LEDC_CHANNEL_0;
+  config.ledc_timer = LEDC_TIMER_0;
+  config.pin_d0 = D0_GPIO_NUM;
+  config.pin_d1 = D1_GPIO_NUM;
+  config.pin_d2 = D2_GPIO_NUM;
+  config.pin_d3 = D3_GPIO_NUM;
+  config.pin_d4 = D4_GPIO_NUM;
+  config.pin_d5 = D5_GPIO_NUM;
+  config.pin_d6 = D6_GPIO_NUM;
+  config.pin_d7 = D7_GPIO_NUM;
+  config.pin_xclk = XCLK_GPIO_NUM;
+  config.pin_pclk = PCLK_GPIO_NUM;
+  config.pin_vsync = VSYNC_GPIO_NUM;
+  config.pin_href = HREF_GPIO_NUM;
+  config.pin_sccb_sda = SIOD_GPIO_NUM;
+  config.pin_sccb_scl = SIOC_GPIO_NUM;
+  config.pin_pwdn = PWDN_GPIO_NUM;
+  config.pin_reset = RESET_GPIO_NUM;
+  config.xclk_freq_hz = 20000000;
+  config.pixel_format = PIXFORMAT_RGB565;
+
+  config.frame_size = FRAMESIZE_QVGA;
+  config.jpeg_quality = 12;
+  config.fb_count = 1;
+
+  if (esp_camera_init(&config) != ESP_OK) {
+    Serial.println("Camera init failed!");
+    while (true);
+  }
+}
+
+//
+// IMU Init
+//
+void startIMU() {
+  Wire.begin();
+  imu.initialize();
+  if (!imu.testConnection()) {
+    Serial.println("MPU6050 not detected.");
+  }
+}
+
+//
+// Webpage root
+//
+String webpage =
+"<!DOCTYPE html><html><body>"
+"<h2>ESP32-S3 Camera Processing</h2>"
+"<img src='/image'>"
+"</body></html>";
+
+//
+// Serve the processed frame
+//
+void serveImage(WiFiClient &client) {
+  camera_fb_t* fb = esp_camera_fb_get();
+  if (!fb) return;
+
+  int width = fb->width;
+  int height = fb->height;
+
+  // Convert RGB565 framebuffer into editable RGB888 pixels
+  std::vector<uint8_t> out(width * height * 3);
+
+  for (int i = 0; i < width * height; i++) {
+    uint16_t pix = ((uint16_t*)fb->buf)[i];
+    uint8_t r = (pix >> 11) & 0x1F;
+    uint8_t g = (pix >> 5) & 0x3F;
+    uint8_t b = pix & 0x1F;
+
+    r = (r * 255) / 31;
+    g = (g * 255) / 63;
+    b = (b * 255) / 31;
+
+    out[i*3+0] = r;
+    out[i*3+1] = g;
+    out[i*3+2] = b;
+  }
+
+  // Apply grayscale on left half
+  for (int y = 0; y < height; y++) {
+    for (int x = 0; x < width/2; x++) {
+      int idx = (y*width + x)*3;
+      uint8_t gray = rgb2gray(out[idx], out[idx+1], out[idx+2]);
+      out[idx] = gray;
+      out[idx+1] = gray;
+      out[idx+2] = gray;
+    }
+  }
+
+  // Sobel on right half
+  for (int y = 1; y < height-1; y++) {
+    for (int x = width/2; x < width-1; x++) {
+      int idx = (y*width + x)*3;
+
+      auto GRAY = [&](int xx, int yy) {
+        int i = (yy*width + xx)*3;
+        return rgb2gray(out[i], out[i+1], out[i+2]);
+      };
+
+      int gx =
+        -GRAY(x-1,y-1) + GRAY(x+1,y-1) +
+        -2*GRAY(x-1,y)   + 2*GRAY(x+1,y) +
+        -GRAY(x-1,y+1) + GRAY(x+1,y+1);
+
+      int gy =
+        -GRAY(x-1,y-1) -2*GRAY(x,y-1) -GRAY(x+1,y-1) +
+         GRAY(x-1,y+1) +2*GRAY(x,y+1) +GRAY(x+1,y+1);
+
+      uint8_t edge = sobel(gx, gy);
+
+      out[idx] = edge;
+      out[idx+1] = edge;
+      out[idx+2] = edge;
+    }
+  }
+
+  // Return JPEG
+  client.println("HTTP/1.1 200 OK");
+  client.println("Content-Type: image/jpeg");
+  client.println("Cache-Control: no-cache");
+  client.println();
+
+  // Encode and send
+  jpg_chunking_t chunk = { client };
+  frame2jpg_cb((uint8_t*)out.data(), width, height, PIXFORMAT_RGB888, 80, jpg_encode_stream, &chunk);
+
+  esp_camera_fb_return(fb);
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  startCamera();
+  startIMU();
+
+  WiFi.softAP(ssid, password);
+  server.begin();
+
+  Serial.println("Server active at 192.168.4.1");
+}
+
+void loop() {
+  WiFiClient client = server.available();
+  if (!client) return;
+
+  String req = client.readStringUntil('\r');
+  client.readStringUntil('\n');
+
+  if (req.indexOf("GET /image") >= 0) {
+    serveImage(client);
+  } else {
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: text/html");
+    client.println();
+    client.println(webpage);
+  }
+
+  delay(1);
+}
+
+</p>
