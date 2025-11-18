@@ -31,21 +31,6 @@
             ]
         }
     ],
-    "~/home/HTMAA/week1": [
-        {
-            "directories": {
-                    "media": [
-                    ],
-                    "project_files": [
-                    ]
-                }
-        },
-        {
-            "project_files": [
-                "week1.js"
-            ]
-        }
-    ],
     "~/home/HTMAA/week2": [
         {
             "directories": {
